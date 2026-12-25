@@ -53,7 +53,7 @@ export default function VisualCreditsPage() {
           </article>
         ))}
       </div>
-      <p className={styles.note}>Le visuel généré « Espace de conception architecturale moderne », la capture de CivilEstimator et sa vidéo de démonstration ont été fournis par ArchiNova. Le logo ArchiNova provient des fichiers de marque utilisés par ArchiNova Academy.</p>
+      <p className={styles.note}>Les visuels générés « Espace de conception architecturale moderne », « Plans d’architecture en cours de traçage », « Collaboration sur plans architecturaux » et « Chantier de construction en plein air », ainsi que la capture CivilEstimator et sa vidéo de démonstration, ont été fournis par ArchiNova. Le logo ArchiNova provient des fichiers de marque utilisés par ArchiNova Academy.</p>
       <Link className={styles.back} href="/">Retour à l’accueil <span aria-hidden="true">↗</span></Link>
     </section>
   );

@@ -10,3 +10,6 @@ Les photos d’architecture ci-dessous sont des photographies réelles fournies 
 `public/brand/civilestimator-parcours.png` est une capture composée à partir d’écrans fournis par ArchiNova. `public/video/civilestimator.mp4` est la démonstration vidéo fournie dans l’archive ArchiNova Academy.
 
 - **Espace de conception architecturale moderne** — image générée fournie par ArchiNova. Fichier : `public/brand/conception-architecturale.png`.
+- **Plans d’architecture en cours de traçage** — image générée fournie par ArchiNova. Fichier : `public/brand/plans-en-cours-de-tracage.png`.
+- **Collaboration sur plans architecturaux** — image générée fournie par ArchiNova. Fichier : `public/brand/collaboration-plans-architecturaux.png`.
+- **Chantier de construction en plein air** — image générée fournie par ArchiNova. Fichier : `public/brand/chantier-construction-plein-air.png`.

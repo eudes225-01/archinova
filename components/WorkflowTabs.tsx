@@ -5,10 +5,10 @@ import Image from "next/image";
 import styles from "./WorkflowTabs.module.css";
 
 const steps = [
-  { number: "01", label: "Concevoir", title: "Poser les bases du projet.", text: "Clarifiez le besoin, le site et les objectifs. Nous traduisons cette vision en plans de construction lisibles et exploitables.", detail: "Plans · Architecture · Étude", icon: "⌂" },
-  { number: "02", label: "Quantifier", title: "Comprendre chaque quantité.", text: "À partir des plans, structurez les métrés et préparez une estimation adaptée aux matériaux et aux réalités locales.", detail: "Métrés · Quantités · Devis", icon: "⌖" },
-  { number: "03", label: "Planifier", title: "Préparer la suite avec méthode.", text: "Organisez les interventions et les besoins du chantier pour donner à l’équipe une direction claire.", detail: "Organisation · Étapes · Coordination", icon: "◷" },
-  { number: "04", label: "Réaliser", title: "Faire avancer le chantier.", text: "Suivez l’exécution et gardez le projet aligné avec les plans, les objectifs et les décisions prises.", detail: "Suivi · Contrôle · Accompagnement", icon: "↗" },
+  { number: "01", label: "Concevoir", title: "Poser les bases du projet.", text: "Clarifiez le besoin, le site et les objectifs. Nous traduisons cette vision en plans de construction lisibles et exploitables.", detail: "Plans · Architecture · Étude", icon: "⌂", image: "/brand/conception-architecturale.png" },
+  { number: "02", label: "Quantifier", title: "Comprendre chaque quantité.", text: "À partir des plans, structurez les métrés et préparez une estimation adaptée aux matériaux et aux réalités locales.", detail: "Métrés · Quantités · Devis", icon: "⌖", image: "/brand/plans-en-cours-de-tracage.png" },
+  { number: "03", label: "Planifier", title: "Préparer la suite avec méthode.", text: "Organisez les interventions et les besoins du chantier pour donner à l’équipe une direction claire.", detail: "Organisation · Étapes · Coordination", icon: "◷", image: "/brand/collaboration-plans-architecturaux.png" },
+  { number: "04", label: "Réaliser", title: "Faire avancer le chantier.", text: "Suivez l’exécution et gardez le projet aligné avec les plans, les objectifs et les décisions prises.", detail: "Suivi · Contrôle · Accompagnement", icon: "↗", image: "/brand/chantier-construction-plein-air.png" },
 ];
 
 export function WorkflowTabs() {
@@ -21,7 +21,7 @@ export function WorkflowTabs() {
       </div>
       <div className={styles.panel} role="tabpanel" id="workflow-panel" aria-labelledby={`workflow-tab-${active}`}>
         <div className={styles.panelCopy}><p className={styles.panelEyebrow}>ÉTAPE {step.number} <span> / 04</span></p><h3>{step.title}</h3><p>{step.text}</p><div className={styles.detail}>{step.detail}</div></div>
-        <div className={styles.scene} aria-hidden="true"><div className={styles.sceneTop}><span>ARCHINOVA / PROCESSUS</span><span>{step.number} — 04</span></div><div className={styles.sceneDrawing} data-photographic={active === 0 || undefined}>{active === 0 ? <Image className={styles.scenePhoto} src="/brand/conception-architecturale.png" alt="" fill sizes="(max-width: 1050px) 100vw, 55vw" /> : <div className={styles.blueprint}><i /><i /><i /><i /><b /><em /><span /><small /></div>}<span className={styles.sceneIcon}>{step.icon}</span><div className={styles.sceneCallout}><span>PHASE {step.number}</span><strong>{step.label}</strong><i /></div></div><div className={styles.sceneBottom}><span>PROJET · RÉSIDENCE A</span><span>ÉTUDE EN COURS</span></div></div>
+        <div className={styles.scene} aria-hidden="true"><div className={styles.sceneTop}><span>ARCHINOVA / PROCESSUS</span><span>{step.number} — 04</span></div><div className={styles.sceneDrawing} data-photographic={step.image ? "true" : undefined}>{step.image ? <Image className={styles.scenePhoto} src={step.image} alt="" fill sizes="(max-width: 1050px) 100vw, 55vw" /> : <div className={styles.blueprint}><i /><i /><i /><i /><b /><em /><span /><small /></div>}<span className={styles.sceneIcon}>{step.icon}</span><div className={styles.sceneCallout}><span>PHASE {step.number}</span><strong>{step.label}</strong><i /></div></div><div className={styles.sceneBottom}><span>PROJET · RÉSIDENCE A</span><span>ÉTUDE EN COURS</span></div></div>
       </div>
       <div className={styles.progress} aria-hidden="true"><span style={{ width: `${(active + 1) * 25}%` }} /></div>
     </div>
