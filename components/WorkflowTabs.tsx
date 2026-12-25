@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import styles from "./WorkflowTabs.module.css";
 
 const steps = [
@@ -20,7 +21,7 @@ export function WorkflowTabs() {
       </div>
       <div className={styles.panel} role="tabpanel" id="workflow-panel" aria-labelledby={`workflow-tab-${active}`}>
         <div className={styles.panelCopy}><p className={styles.panelEyebrow}>ÉTAPE {step.number} <span> / 04</span></p><h3>{step.title}</h3><p>{step.text}</p><div className={styles.detail}>{step.detail}</div></div>
-        <div className={styles.scene} aria-hidden="true"><div className={styles.sceneTop}><span>ARCHINOVA / PROCESSUS</span><span>{step.number} — 04</span></div><div className={styles.sceneDrawing}><span className={styles.sceneIcon}>{step.icon}</span><div className={styles.blueprint}><i /><i /><i /><i /><b /><em /><span /><small /></div><div className={styles.sceneCallout}><span>PHASE {step.number}</span><strong>{step.label}</strong><i /></div></div><div className={styles.sceneBottom}><span>PROJET · RÉSIDENCE A</span><span>ÉTUDE EN COURS</span></div></div>
+        <div className={styles.scene} aria-hidden="true"><div className={styles.sceneTop}><span>ARCHINOVA / PROCESSUS</span><span>{step.number} — 04</span></div><div className={styles.sceneDrawing} data-photographic={active === 0 || undefined}>{active === 0 ? <Image className={styles.scenePhoto} src="/brand/conception-architecturale.png" alt="" fill sizes="(max-width: 1050px) 100vw, 55vw" /> : <div className={styles.blueprint}><i /><i /><i /><i /><b /><em /><span /><small /></div>}<span className={styles.sceneIcon}>{step.icon}</span><div className={styles.sceneCallout}><span>PHASE {step.number}</span><strong>{step.label}</strong><i /></div></div><div className={styles.sceneBottom}><span>PROJET · RÉSIDENCE A</span><span>ÉTUDE EN COURS</span></div></div>
       </div>
       <div className={styles.progress} aria-hidden="true"><span style={{ width: `${(active + 1) * 25}%` }} /></div>
     </div>

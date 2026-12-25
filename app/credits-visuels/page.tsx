@@ -43,7 +43,7 @@ export default function VisualCreditsPage() {
     <section className={`section container--wide ${styles.page}`}>
       <p className="overline">Transparence</p>
       <h1>Crédits des visuels</h1>
-      <p className={styles.intro}>Les photos d’architecture présentées sur ce site sont des photographies réelles. Elles sont utilisées avec les licences indiquées ci-dessous.</p>
+      <p className={styles.intro}>Les photos d’architecture présentées sur ce site sont des photographies réelles, utilisées avec les licences indiquées ci-dessous. Le visuel de conception architecturale est une image générée fournie par ArchiNova.</p>
       <div className={styles.list}>
         {credits.map((credit, index) => (
           <article className={styles.item} key={credit.title}>
@@ -53,7 +53,7 @@ export default function VisualCreditsPage() {
           </article>
         ))}
       </div>
-      <p className={styles.note}>La capture de CivilEstimator et sa vidéo de démonstration ont été fournies par ArchiNova. Le logo ArchiNova provient des fichiers de marque utilisés par ArchiNova Academy.</p>
+      <p className={styles.note}>Le visuel généré « Espace de conception architecturale moderne », la capture de CivilEstimator et sa vidéo de démonstration ont été fournis par ArchiNova. Le logo ArchiNova provient des fichiers de marque utilisés par ArchiNova Academy.</p>
       <Link className={styles.back} href="/">Retour à l’accueil <span aria-hidden="true">↗</span></Link>
     </section>
   );

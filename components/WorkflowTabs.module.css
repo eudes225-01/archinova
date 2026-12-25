@@ -2,3 +2,5 @@
 @media(max-width:1050px){.panel{grid-template-columns:1fr;gap:18px}.panelCopy{padding:0}.sceneDrawing{height:190px}}
 @media(max-width:560px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 0}.tabs button{padding-bottom:11px;font-size:.8rem}.panel{padding-top:23px}.sceneDrawing{height:170px}}
 @media(prefers-reduced-motion:reduce){.tabs button,.progress span{transition:none}}
+
+.sceneDrawing[data-photographic="true"]{background:#e8eceb}.scenePhoto{object-fit:cover;object-position:center 54%}.sceneDrawing[data-photographic="true"]::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#17283b18,transparent 42%,#17283b12);pointer-events:none}

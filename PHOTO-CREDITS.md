@@ -8,3 +8,5 @@ Les photos d’architecture ci-dessous sont des photographies réelles fournies 
 - **Bâtiment en béton** — Dmitri Popov, « Concrete building at angle (Unsplash) », [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Concrete_building_at_angle_(Unsplash).jpg), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Fichier : `public/brand/architecture-hero.jpg`.
 
 `public/brand/civilestimator-parcours.png` est une capture composée à partir d’écrans fournis par ArchiNova. `public/video/civilestimator.mp4` est la démonstration vidéo fournie dans l’archive ArchiNova Academy.
+
+- **Espace de conception architecturale moderne** — image générée fournie par ArchiNova. Fichier : `public/brand/conception-architecturale.png`.
