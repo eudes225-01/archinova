@@ -55,8 +55,7 @@ export type Service = {
   id: string;
   title: string;
   summary: string;
-  /** image de fond de la carte (jpg). [PROVISOIRE] réutilise les visuels hero
-      — remplaçables par des images dédiées. */
+  /** Image dédiée à la carte et à la page détaillée de l’expertise. */
   image: string;
 };
 
@@ -66,21 +65,21 @@ export const services: Service[] = [
     title: "Plans de construction",
     summary:
       "Concevoir des plans clairs et exploitables, point de départ d'un chantier maîtrisé.",
-    image: "/brand/architecture-plans.jpg",
+    image: "/brand/expertises-architecte-plans.png",
   },
   {
     id: "metres",
     title: "Calcul de métrés",
     summary:
       "Quantifier précisément les ouvrages pour fiabiliser les budgets et les approvisionnements.",
-    image: "/brand/architecture-gdiz.jpg",
+    image: "/brand/plans-en-cours-de-tracage.png",
   },
   {
     id: "suivi",
     title: "Suivi de chantier",
     summary:
       "Accompagner l'exécution pour une conduite de projet sûre et professionnelle.",
-    image: "/brand/architecture-bceao.jpg",
+    image: "/brand/chantier-construction-plein-air.png",
   },
 ];
 
