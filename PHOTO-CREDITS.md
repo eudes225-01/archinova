@@ -17,3 +17,4 @@ Les photos d’architecture ci-dessous sont des photographies réelles fournies 
 - **Villa moderne tropicale sous ciel bleu** — image générée fournie par ArchiNova. Fichier : `public/brand/a-propos-villa-tropicale.png`.
 - **Architecte étudiant des plans de construction** — image générée fournie par ArchiNova. Fichier : `public/brand/expertises-architecte-plans.png`.
 - **Collaboration autour de plans architecturaux** — image générée fournie par ArchiNova. Fichier : `public/brand/partenaires-collaboration-plans.png`.
+- **Architecte africain au travail sur plans 3D** — image générée fournie par ArchiNova. Fichier : `public/brand/solutions-bim-conception.png`.

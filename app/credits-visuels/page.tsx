@@ -53,7 +53,7 @@ export default function VisualCreditsPage() {
           </article>
         ))}
       </div>
-      <p className={styles.note}>Les visuels générés « Espace de conception architecturale moderne », « Plans d’architecture en cours de traçage », « Collaboration sur plans architecturaux », « Chantier de construction en plein air », « Superviseur sur chantier de construction », « Villa moderne tropicale sous ciel bleu », « Architecte étudiant des plans de construction » et « Collaboration autour de plans architecturaux », ainsi que la capture CivilEstimator et sa vidéo de démonstration, ont été fournis par ArchiNova. Le logo ArchiNova provient des fichiers de marque utilisés par ArchiNova Academy.</p>
+      <p className={styles.note}>Les visuels générés « Espace de conception architecturale moderne », « Plans d’architecture en cours de traçage », « Collaboration sur plans architecturaux », « Chantier de construction en plein air », « Superviseur sur chantier de construction », « Villa moderne tropicale sous ciel bleu », « Architecte étudiant des plans de construction », « Collaboration autour de plans architecturaux » et « Architecte africain au travail sur plans 3D », ainsi que la capture CivilEstimator et sa vidéo de démonstration, ont été fournis par ArchiNova. Le logo ArchiNova provient des fichiers de marque utilisés par ArchiNova Academy.</p>
       <Link className={styles.back} href="/">Retour à l’accueil <span aria-hidden="true">↗</span></Link>
     </section>
   );

@@ -23,7 +23,7 @@ export default function SolutionsPage() {
     <>
       {/* HERO — product-led, modèle de l'accueil, motion propre (clip-wipe) */}
       <section className={styles.hero} aria-labelledby="sol-h">
-        <div className={styles.heroMedia} aria-hidden="true"><Image src="/brand/architecture-gdiz.jpg" alt="" fill sizes="100vw" priority /></div>
+        <div className={styles.heroMedia} aria-hidden="true"><Image src="/brand/solutions-bim-conception.png" alt="" fill sizes="100vw" priority /></div>
         <div className={`container--wide ${styles.heroInner}`}>
           <Mask as="p" className={styles.kicker}>
             Solutions numériques
