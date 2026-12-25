@@ -35,7 +35,10 @@
 }
 .phone {
   display: inline-flex;
+  max-width: 100%;
   align-items: baseline;
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
   gap: var(--space-12);
   font-family: var(--font-display);
   font-weight: var(--fw-semibold);

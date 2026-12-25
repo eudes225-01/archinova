@@ -118,10 +118,14 @@
 .topRow {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: var(--space-16);
+  min-width: 0;
 }
 .name {
   font-size: var(--fs-h2);
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .badge {
   font-family: var(--font-mono);
@@ -132,7 +136,7 @@
   border-radius: var(--radius-sm);
   border: var(--border-hair) solid var(--line-strong);
   color: var(--ink-muted);
-  white-space: nowrap;
+  white-space: normal;
 }
 .badgeLive {
   color: var(--accent);
