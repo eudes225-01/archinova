@@ -17,6 +17,7 @@ export default function HomePage() {
   return (
     <>
       <section className={styles.hero} aria-labelledby="hero-title">
+        <div className={styles.heroBackground} aria-hidden="true"><Image src="/brand/accueil-superviseur-chantier.png" alt="" fill priority sizes="100vw" /></div>
         <div className={styles.heroGrid} aria-hidden="true" />
         <div className={`container--wide ${styles.heroInner}`}>
           <div className={styles.heroCopy}>
@@ -29,10 +30,6 @@ export default function HomePage() {
             </div>
             <div className={styles.heroNote}><span className={styles.noteMark}><Logo variant="light" /></span><span>Un bon chantier commence<br />par un bon plan.</span></div>
           </div>
-          <figure className={styles.heroPhoto}>
-            <Image src="/brand/accueil-superviseur-chantier.png" alt="Superviseur observant un chantier de construction au Bénin" fill priority sizes="(max-width: 820px) 100vw, 52vw" />
-            <figcaption><span>CHANTIER DE GLO-DJIGBÉ</span><strong>Une vision concrète du terrain.</strong></figcaption>
-          </figure>
         </div>
         <div className={styles.heroFoot}><span>Lokossa · Bénin</span><a href="#parcours">Découvrir notre approche <span aria-hidden="true">↓</span></a><span>01 — 04</span></div>
       </section>
