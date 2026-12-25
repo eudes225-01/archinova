@@ -1,0 +1,324 @@
+/* ============================================================================
+   Section Équipe — « la ligne d'équipe » + fiche éditoriale.
+   Ordinateur : fiche à gauche (grande typographie, sans cadre), photo de groupe
+   à droite (silhouettes qui se chevauchent, le membre actif passe devant).
+   Mobile : carrousel (actif au centre) puis fiche dessous.
+   Variables :
+     --n  nombre de membres (piste, colonnes)
+     --a  index du membre au premier plan (carrousel mobile)
+     --i  index de chaque membre
+   Palette sombre FIXE (graphite + crème) comme Manifeste et footer.
+   Pas d'ornement : ni halo, ni puces carrées, ni capitales mono sur la fiche —
+   la hiérarchie vient du premier plan et de la typographie.
+   ========================================================================== */
+
+.section {
+  position: relative;
+  background: var(--c-graphite-900);
+  color: var(--c-paper-0);
+  padding-block: var(--section-y);
+  /* rogne le carrousel mobile sans casser le sticky */
+  overflow-x: clip;
+  /* longueur de scroll par membre : courte, la scène montre toute l'équipe */
+  --step: 45svh;
+  /* fond toujours sombre : anneau de focus clair (≥ 3:1 sur graphite) */
+  --focus-ring: var(--c-blueprint-300);
+}
+
+/* ------------------------------ En-tête ------------------------------ */
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+.overlineDark {
+  color: var(--c-steel-500);
+}
+.title {
+  font-size: var(--fs-h2);
+  color: var(--c-paper-0);
+  max-width: 20ch;
+}
+.intro {
+  max-width: 52ch;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-snug);
+  color: color-mix(in srgb, var(--c-paper-0) 72%, transparent);
+}
+
+/* ------------------------------ Piste + scène ------------------------------ */
+.track {
+  position: relative;
+  height: calc(100svh - var(--header-h) + (var(--n, 1) - 1) * var(--step));
+}
+.stage {
+  position: sticky;
+  top: var(--header-h);
+  height: calc(100svh - var(--header-h));
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.6fr);
+  align-items: center;
+  column-gap: clamp(2rem, 4vw, 4.5rem);
+}
+
+/* ------------------------------ La ligne ------------------------------ */
+.lineup {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--n, 1), minmax(0, 1fr));
+  height: min(74svh, 46rem);
+  touch-action: pan-y;
+}
+
+.member {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-12);
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border-radius: var(--radius-md);
+  -webkit-tap-highlight-color: transparent;
+}
+.member[data-active] {
+  z-index: 2;
+}
+.member:focus-visible {
+  outline-offset: 6px;
+}
+
+/* Le sujet : plus large que sa colonne → les silhouettes se chevauchent comme
+   sur une photo de groupe. En retrait : sombre, désaturé, un peu plus petit. */
+.figure {
+  position: relative;
+  flex: 1;
+  width: 150%;
+  min-height: 0;
+  opacity: 0.38;
+  filter: brightness(0.6) saturate(0.5);
+  transform: scale(0.92);
+  transform-origin: 50% 100%;
+  transition: opacity var(--dur-cine) var(--ease-out), filter var(--dur-cine) var(--ease-out),
+    transform var(--dur-cine) var(--ease-signal);
+  pointer-events: none;
+  /* le cadrage coupe le corps : fondu bas plutôt qu'un bord net */
+  --fade: linear-gradient(to bottom, #000 78%, transparent 99%);
+}
+.member:hover .figure {
+  opacity: 0.6;
+}
+.member[data-active] .figure {
+  opacity: 1;
+  filter: none;
+  transform: scale(1.03);
+}
+.still,
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 50% 100%;
+  -webkit-mask-image: var(--fade);
+  mask-image: var(--fade);
+  user-select: none;
+}
+/* l'image fixe reste dessous jusqu'au 1er dessin du canvas (aucun trou) */
+.canvas {
+  z-index: 1;
+}
+.canvas:not([data-drawn]) {
+  visibility: hidden;
+}
+/* dès que le canvas a dessiné, l'image fixe disparaît (sinon deux poses superposées) */
+.canvas[data-drawn] + picture > .still {
+  visibility: hidden;
+}
+.monogram {
+  position: absolute;
+  inset: 25% 20% auto;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 4vw, 4rem);
+  color: var(--c-steel-500);
+}
+
+/* prénom sous chaque silhouette : repère de la ligne ; l'actif passe en crème
+   et en gras (l'état ne repose pas que sur la couleur) */
+.label {
+  font-family: var(--font-text);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-regular);
+  color: var(--c-steel-500);
+  transition: color var(--dur-base) var(--ease-out);
+}
+.member[data-active] .label {
+  color: var(--c-paper-0);
+  font-weight: var(--fw-semibold);
+}
+
+/* ------------------------------ Fiche éditoriale ------------------------------
+   Pas de cadre : la hiérarchie vient de la typographie. Fonction, nom en très
+   grand, formation, compétences, citation. Un seul fondu court par changement. */
+.panel {
+  order: -1; /* à gauche sur ordinateur ; reste après les onglets dans le DOM */
+}
+.fiche {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-16);
+  animation: ficheIn var(--dur-base) var(--ease-out) both;
+}
+@keyframes ficheIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.role {
+  font-family: var(--font-text);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-medium);
+  color: var(--c-signal-500);
+}
+.name {
+  display: flex;
+  flex-direction: column;
+  font-size: clamp(2.4rem, 1.2rem + 2.8vw, 4.2rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  color: var(--c-paper-0);
+}
+.last {
+  color: var(--c-steel-500);
+  overflow-wrap: anywhere;
+}
+.training {
+  max-width: 30ch;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-snug);
+  color: color-mix(in srgb, var(--c-paper-0) 82%, transparent);
+}
+/* compétences : une phrase courte, virgules — pas d'étiquettes */
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-body);
+  color: var(--c-steel-500);
+}
+.skills li:not(:last-child)::after {
+  content: ",\00a0";
+}
+.quote {
+  margin: var(--space-8) 0 0;
+  max-width: 24ch;
+  font-family: var(--font-display);
+  font-weight: var(--fw-medium);
+  font-size: var(--fs-h4);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--tracking-tight);
+  color: var(--c-paper-0);
+  text-wrap: balance;
+}
+.quote p::before {
+  content: "«\00a0";
+}
+.quote p::after {
+  content: "\00a0»";
+}
+.status {
+  font-size: var(--fs-caption);
+  font-style: italic;
+  color: var(--c-steel-500);
+}
+
+/* ------------------------------ Tablette ------------------------------ */
+@media (max-width: 1180px) and (min-width: 900px) {
+  .stage {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  }
+  .name {
+    font-size: clamp(2.1rem, 1rem + 2.6vw, 3rem);
+  }
+}
+
+/* ------------------------------ Mobile ------------------------------
+   La ligne devient un carrousel : membre au premier plan au centre, voisins
+   en retrait sur les côtés (balayage ou toucher pour changer). Fiche dessous. */
+@media (max-width: 899px) {
+  .section {
+    --step: 40svh;
+  }
+  .stage {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--space-24);
+  }
+  .panel {
+    order: 0;
+  }
+  .lineup {
+    display: block;
+    height: 42svh;
+  }
+  .member {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 56vw;
+    transform: translateX(calc(-50% + (var(--i) - var(--a, 0)) * 60vw));
+    transition: transform var(--dur-cine) var(--ease-signal);
+  }
+  .figure {
+    width: 100%;
+    transform: scale(0.8);
+  }
+  .member[data-active] .figure {
+    transform: scale(1);
+  }
+  .fiche {
+    gap: var(--space-8);
+  }
+  .name {
+    flex-direction: row;
+    flex-wrap: wrap;
+    column-gap: 0.28em;
+    font-size: clamp(1.8rem, 1.2rem + 3vw, 2.4rem);
+  }
+  .training {
+    font-size: var(--fs-body);
+  }
+  .quote {
+    margin-top: var(--space-4);
+    max-width: none;
+    font-size: clamp(1.05rem, 1rem + 0.8vw, 1.25rem);
+  }
+}
+
+/* ------------------------------ Mode statique ------------------------------
+   prefers-reduced-motion, économie de données ou écran très bas : pas
+   d'épinglage ; poses finales, choix au clic / clavier. */
+.static .track {
+  height: auto;
+}
+.static .stage {
+  position: relative;
+  top: auto;
+  height: auto;
+  padding-top: var(--space-48);
+}
+.static .lineup {
+  height: min(70svh, 40rem);
+}

@@ -1,0 +1,92 @@
+.hero {
+  position: relative;
+  width: 100%;
+  margin-top: calc(-1 * var(--header-h));
+  min-height: min(760px, 92svh);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  color: var(--c-paper-0);
+  background: linear-gradient(118deg, #182534 0%, #25364a 62%, #32495e 100%);
+  isolation: isolate;
+}
+.heroMedia {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-color: #25364a;
+  background-size: cover;
+  background-position: center;
+}
+.heroMedia::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(24, 37, 52, .97) 0%, rgba(37, 54, 74, .90) 48%, rgba(37, 54, 74, .42) 100%),
+    linear-gradient(0deg, rgba(24, 37, 52, .36) 0%, transparent 36%);
+}
+.heroInner {
+  position: relative;
+  z-index: 1;
+  padding-top: calc(var(--header-h) + var(--space-64));
+  padding-bottom: var(--space-64);
+}
+.kicker {
+  font-family: var(--font-mono);
+  font-size: var(--fs-overline);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--c-paper-0) 76%, transparent);
+  margin-bottom: var(--space-24);
+}
+.heroTitleMask {
+  display: block;
+}
+.heroTitle {
+  font-size: clamp(2.4rem, 1.2rem + 5vw, 5rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  font-weight: var(--fw-bold);
+  color: var(--c-paper-0);
+  max-width: 18ch;
+}
+.heroTitle em {
+  font-style: normal;
+  color: var(--c-signal-400);
+}
+.heroLead {
+  margin-top: var(--space-24);
+  font-size: var(--fs-lead);
+  color: color-mix(in srgb, var(--c-paper-0) 88%, transparent);
+  line-height: var(--lh-snug);
+  max-width: 48ch;
+}
+.heroActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-16);
+  margin-top: var(--space-32);
+}
+.heroCta {
+  border-radius: 6px !important;
+  padding: var(--space-12) var(--space-24) !important;
+}
+.heroGhost {
+  color: var(--c-paper-0) !important;
+  border-color: rgba(255, 255, 255, 0.35) !important;
+  border-radius: 6px !important;
+}
+.heroGhost:hover {
+  color: var(--c-paper-0) !important;
+  border-color: var(--c-paper-0) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+@media (max-width: 519px) {
+  .heroCta,
+  .heroGhost {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+}

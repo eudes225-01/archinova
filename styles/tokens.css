@@ -1,0 +1,252 @@
+/* =============================================================================
+   ARCHINOVA — DESIGN TOKENS
+   Direction artistique : ArchiNova Academy, adaptée à l'interface du site
+   -----------------------------------------------------------------------------
+   Palette : bleu nuit, crème et orange de marque. Les composants utilisent
+   les rôles sémantiques pour garder une interface cohérente sur chaque page.
+
+   Architecture en 2 couches :
+     1. PRIMITIVES  — valeurs brutes (ne pas utiliser directement dans l'UI)
+     2. SÉMANTIQUE  — rôles (surface, encre, accent, trait…) = à utiliser
+   ========================================================================== */
+
+:root {
+  /* ---------------------------------------------------------------------------
+     1. PRIMITIVES  (brutes — [PROVISOIRE])
+     Métaphore : une planche technique. Papier chaud, encre graphite,
+     une seule couleur « signal » (annotation / repère de chantier).
+     --------------------------------------------------------------------------- */
+
+  /* Neutres — « papier & navy » (calés sur le logo officiel ArchiNova) */
+  --c-paper-0:  #f5f4f1;
+  --c-paper-1:  #faf9f7;
+  --c-paper-2:  #e7e9e8;
+  --c-ink-900:  #182534;
+  --c-ink-700:  #25364a;
+  --c-ink-500:  #596b7b;
+  --c-ink-300:  #a3adb5;
+
+  /* Navy profond — base « nuit » / sections cinématiques (teinte marque) */
+  --c-graphite-900: #182534;
+  --c-graphite-800: #203245;
+  --c-graphite-700: #25364a;
+  --c-graphite-600: #3b5269;
+
+  /* Signal — accent unique : ORANGE de marque ArchiNova (#F26925) */
+  --c-signal-600: #c7490a;
+  --c-signal-500: #f46b24;
+  --c-signal-400: #ff9558;
+
+  /* Acier — neutre froid de marque (bloc tour du logo) */
+  --c-steel-500: #9b9fa6;
+
+  /* Blueprint — accent secondaire discret : bleu de plan */
+  --c-blueprint-500: #2f6d8c;
+  --c-blueprint-300: #6fa3bb;
+
+  /* ---------------------------------------------------------------------------
+     2. SÉMANTIQUE — THÈME CLAIR (défaut)
+     --------------------------------------------------------------------------- */
+
+  /* Surfaces */
+  --surface-page:    var(--c-paper-0);
+  --surface-raised:  var(--c-paper-1);
+  --surface-sunken:  var(--c-paper-2);
+  --surface-invert:  var(--c-graphite-900);  /* sections sombres / cinématiques */
+
+  /* Encre (texte) */
+  --ink-strong:   var(--c-ink-900);
+  --ink-body:     var(--c-ink-700);
+  --ink-muted:    var(--c-ink-500);
+  --ink-faint:    var(--c-ink-300);
+  --ink-on-invert: #f2efe8;          /* texte sur surface sombre */
+  --ink-on-signal: #fdf4ee;          /* texte sur accent */
+
+  /* Accent */
+  --accent:        var(--c-signal-500);
+  --accent-hover:  var(--c-signal-600);
+  --accent-weak:   color-mix(in srgb, var(--c-signal-500) 14%, transparent);
+  --accent-alt:    var(--c-blueprint-500);
+
+  /* Traits / lignes techniques */
+  --line-strong:  color-mix(in srgb, var(--c-ink-900) 22%, transparent);
+  --line:         color-mix(in srgb, var(--c-ink-900) 12%, transparent);
+  --line-faint:   color-mix(in srgb, var(--c-ink-900) 7%, transparent);
+  --line-invert:  color-mix(in srgb, #ffffff 16%, transparent);
+
+  /* États focus (accessibilité) */
+  --focus-ring: var(--c-blueprint-500);
+
+  /* ---------------------------------------------------------------------------
+     3. TYPOGRAPHIE  [PROVISOIRE — familles à confirmer avec la marque]
+     - Display : grotesque expressif pour titres monumentaux
+     - Texte   : sans-serif lisible pour le corps
+     - Mono    : annotations techniques, numéros de section, références
+     Les familles réelles sont injectées via next/font dans le layout ;
+     ici on ne déclare que les *rôles* et l'échelle.
+     --------------------------------------------------------------------------- */
+  --font-display: var(--font-display-src, "Space Grotesk", system-ui, sans-serif);
+  --font-text:    var(--font-text-src, "Inter", system-ui, sans-serif);
+  --font-mono:    var(--font-mono-src, "Space Mono", ui-monospace, monospace);
+
+  /* Échelle typographique — fluide (clamp) pour desktop ↔ mobile */
+  --fs-overline: 0.78rem;
+  --fs-caption:  0.86rem;
+  --fs-body:     clamp(1rem, 0.96rem + 0.2vw, 1.075rem);
+  --fs-lead:     clamp(1.2rem, 1.1rem + 0.5vw, 1.4rem);
+  --fs-h4:       clamp(1.3rem, 1.15rem + 0.7vw, 1.7rem);
+  --fs-h3:       clamp(1.7rem, 1.4rem + 1.4vw, 2.5rem);
+  --fs-h2:       clamp(2.2rem, 1.7rem + 2.4vw, 3.6rem);
+  --fs-h1:       clamp(2.9rem, 2rem + 4.4vw, 5.75rem);
+  --fs-display:  clamp(3.4rem, 1.9rem + 7vw, 8.5rem);
+
+  --lh-tight:   1.04;
+  --lh-snug:    1.18;
+  --lh-normal:  1.5;
+  --lh-relaxed: 1.62;
+
+  --tracking-tight:  -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide:   0.04em;
+  --tracking-mono:   0.08em;  /* overlines / labels mono */
+
+  --fw-regular: 400;
+  --fw-medium:  500;
+  --fw-semibold: 600;
+  --fw-bold:    700;
+
+  /* ---------------------------------------------------------------------------
+     4. ESPACEMENT — échelle modulaire (base 4px)
+     --------------------------------------------------------------------------- */
+  --space-2:  0.125rem;
+  --space-4:  0.25rem;
+  --space-8:  0.5rem;
+  --space-12: 0.75rem;
+  --space-16: 1rem;
+  --space-24: 1.5rem;
+  --space-32: 2rem;
+  --space-48: 3rem;
+  --space-64: 4rem;
+  --space-96: 6rem;
+  --space-128: 8rem;
+  --space-160: 10rem;
+
+  /* Rythme vertical des sections (fluide) */
+  --section-y: clamp(4.5rem, 3rem + 7vw, 9rem);
+
+  /* ---------------------------------------------------------------------------
+     5. LAYOUT — grille & largeurs
+     --------------------------------------------------------------------------- */
+  --header-h: 4.5rem;      /* hauteur de la barre de nav (overlay hero) */
+  --content-max: 1280px;   /* largeur de contenu confortable */
+  --content-wide: 1560px;  /* sections larges / cinématiques */
+  --content-text: 68ch;    /* mesure de lecture */
+  --gutter: clamp(1.25rem, 0.5rem + 4vw, 4rem); /* marge latérale (≥20px mobile, ≤64px) */
+  --grid-cols: 12;
+  --grid-gap: clamp(1rem, 0.6rem + 1.5vw, 1.75rem);
+
+  /* ---------------------------------------------------------------------------
+     6. RAYONS & BORDURES
+     (volontairement sobres — pas de coins fortement arrondis « SaaS »)
+     --------------------------------------------------------------------------- */
+  --radius-0: 0;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --border-hair: 1px;
+
+  /* ---------------------------------------------------------------------------
+     7. PROFONDEUR — ombres discrètes (lumière physique, pas de halos décoratifs)
+     --------------------------------------------------------------------------- */
+  --shadow-1: 0 1px 2px color-mix(in srgb, var(--c-ink-900) 8%, transparent);
+  --shadow-2: 0 8px 24px -12px color-mix(in srgb, var(--c-ink-900) 28%, transparent);
+  --shadow-3: 0 24px 60px -24px color-mix(in srgb, var(--c-ink-900) 36%, transparent);
+
+  /* --- Verre liquide (surfaces translucides sur fond sombre / média) ---
+     Teinte sombre : floute ET assombrit l'arrière-plan -> texte clair lisible.
+     Le liseré clair + le highlight interne donnent l'effet « liquid glass ». */
+  --glass-bg:        rgba(18, 22, 31, 0.42);
+  --glass-bg-strong: rgba(18, 22, 31, 0.55);
+  --glass-border:    rgba(255, 255, 255, 0.18);
+  --glass-highlight: rgba(255, 255, 255, 0.30);
+  --glass-blur:      16px;
+
+  /* ---------------------------------------------------------------------------
+     8. MOTION — durées & courbes (une signature d'animation commune)
+     --------------------------------------------------------------------------- */
+  --dur-fast:   140ms;
+  --dur-base:   260ms;
+  --dur-slow:   520ms;
+  --dur-cine:   900ms;   /* moments cinématiques */
+
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out:      cubic-bezier(0.16, 1, 0.3, 1);   /* révélations (ease-out expo) */
+  --ease-in-out:   cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-signal:   cubic-bezier(0.22, 1, 0.36, 1);  /* signature ArchiNova */
+
+  /* Niveaux d'empilement */
+  --z-base: 0;
+  --z-raised: 10;
+  --z-sticky: 100;
+  --z-header: 1000;
+  --z-overlay: 2000;
+  --z-modal: 3000;
+}
+
+/* =============================================================================
+   THÈME SOMBRE — automatique (préférence système), surchargé par [data-theme]
+   Le header peut basculer data-theme="light|dark" sur :root si besoin plus tard.
+   ========================================================================== */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --surface-page:   var(--c-graphite-900);
+    --surface-raised: var(--c-graphite-800);
+    --surface-sunken: var(--c-graphite-700);
+    --surface-invert: var(--c-paper-0);
+
+    --ink-strong: #f4f1ea;
+    --ink-body:   #d7d3c9;
+    --ink-muted:  #9a9ca2;
+    --ink-faint:  #6b6e75;
+    --ink-on-invert: var(--c-ink-900);
+
+    --accent:       var(--c-signal-400);
+    --accent-hover: var(--c-signal-500);
+    --accent-alt:   var(--c-blueprint-300);
+
+    --line-strong: color-mix(in srgb, #ffffff 24%, transparent);
+    --line:        color-mix(in srgb, #ffffff 13%, transparent);
+    --line-faint:  color-mix(in srgb, #ffffff 7%, transparent);
+    --line-invert: color-mix(in srgb, var(--c-ink-900) 16%, transparent);
+
+    --focus-ring: var(--c-blueprint-300);
+
+    --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.5);
+    --shadow-2: 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+    --shadow-3: 0 24px 60px -24px rgba(0, 0, 0, 0.7);
+  }
+}
+
+:root[data-theme="dark"] {
+  --surface-page:   var(--c-graphite-900);
+  --surface-raised: var(--c-graphite-800);
+  --surface-sunken: var(--c-graphite-700);
+  --surface-invert: var(--c-paper-0);
+
+  --ink-strong: #f4f1ea;
+  --ink-body:   #d7d3c9;
+  --ink-muted:  #9a9ca2;
+  --ink-faint:  #6b6e75;
+  --ink-on-invert: var(--c-ink-900);
+
+  --accent:       var(--c-signal-400);
+  --accent-hover: var(--c-signal-500);
+  --accent-alt:   var(--c-blueprint-300);
+
+  --line-strong: color-mix(in srgb, #ffffff 24%, transparent);
+  --line:        color-mix(in srgb, #ffffff 13%, transparent);
+  --line-faint:  color-mix(in srgb, #ffffff 7%, transparent);
+  --line-invert: color-mix(in srgb, var(--c-ink-900) 16%, transparent);
+
+  --focus-ring: var(--c-blueprint-300);
+}

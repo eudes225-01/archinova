@@ -1,0 +1,95 @@
+/* Bandeau Collaboration — sombre fixe (graphite + crème), comme Manifeste et
+   Équipe : ne s'inverse pas avec le thème. */
+.band {
+  --cream: var(--c-paper-0);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-64);
+  padding-bottom: var(--space-96);
+  color: var(--cream);
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-24);
+}
+.title {
+  font-size: clamp(2rem, 1.3rem + 3vw, 3.4rem);
+  line-height: 1.04;
+  letter-spacing: var(--tracking-tight);
+  max-width: 15ch;
+  color: var(--cream);
+}
+
+/* ---- Raisons : texte seul, l'actif = crème + carré orange ---- */
+.reasons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-24);
+  margin: var(--space-16) 0 0;
+  padding: 0;
+  border: 0;
+  max-width: 34rem;
+}
+.reason {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-display);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-h4);
+  letter-spacing: var(--tracking-tight);
+  color: var(--c-steel-500);
+  cursor: pointer;
+  transition: color var(--dur-base) var(--ease-standard);
+}
+.reason::before {
+  content: "";
+  width: 0;
+  height: 0.32em;
+  margin-right: 0;
+  background: var(--c-signal-500);
+  transition: width var(--dur-base) var(--ease-signal),
+    margin-right var(--dur-base) var(--ease-signal);
+}
+.reason:hover {
+  color: color-mix(in srgb, var(--cream) 80%, var(--c-steel-500));
+}
+.reason:has(.radio:checked) {
+  color: var(--cream);
+}
+.reason:has(.radio:checked)::before {
+  width: 0.32em;
+  margin-right: 0.4em;
+}
+.reason:has(.radio:focus-visible) {
+  outline: 2px solid var(--c-signal-500);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+/* Radio natif gardé pour le clavier et les lecteurs d'écran, masqué à l'œil */
+.radio {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+@media (min-width: 920px) {
+  .band {
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--space-96);
+    align-items: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reason,
+  .reason::before {
+    transition: none;
+  }
+}

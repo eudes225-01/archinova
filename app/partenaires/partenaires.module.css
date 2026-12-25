@@ -1,0 +1,85 @@
+.secTitle {
+  font-size: var(--fs-h2);
+  max-width: 22ch;
+  margin-top: var(--space-16);
+  margin-bottom: var(--space-48);
+}
+
+/* Avantages */
+.cols {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-48);
+}
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+.colTitle {
+  font-size: var(--fs-h4);
+  color: var(--ink-strong);
+}
+.colText {
+  color: var(--ink-body);
+  line-height: var(--lh-relaxed);
+  max-width: 42ch;
+}
+
+/* Étapes */
+.steps {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-48);
+}
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+.stepTitle {
+  font-size: var(--fs-h4);
+  color: var(--ink-strong);
+}
+
+/* Candidature */
+.formWrap {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-48);
+  align-items: start;
+}
+.formIntro {
+  display: flex;
+  flex-direction: column;
+}
+.formIntro .secTitle {
+  margin-bottom: var(--space-16);
+}
+.formLead {
+  color: var(--ink-body);
+  line-height: var(--lh-snug);
+  max-width: 42ch;
+}
+.formBox {
+  /* Formulaire posé sur le papier, sans carte (champs soulignés) */
+  min-width: 0;
+}
+
+@media (min-width: 820px) {
+  .cols {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--grid-gap);
+  }
+  .steps {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--grid-gap);
+  }
+}
+
+@media (min-width: 920px) {
+  .formWrap {
+    grid-template-columns: 1fr 1.2fr;
+    gap: var(--space-64);
+  }
+}

@@ -1,0 +1,53 @@
+/* Caché via opacity (l'IntersectionObserver ignore l'opacité) ; le wipe clip-path
+   est joué par une animation keyframe à l'entrée — pas de clip statique qui
+   piégerait l'IO (aire = 0 → jamais "visible"). */
+.mask {
+  opacity: 0;
+  will-change: clip-path, opacity;
+}
+.in {
+  opacity: 1;
+}
+/* `both` : pendant le delay, applique l'état initial (clip fermé) -> invisible. */
+.left.in {
+  animation: mWipeL 760ms var(--ease-signal) both;
+}
+.right.in {
+  animation: mWipeR 760ms var(--ease-signal) both;
+}
+.bottom.in {
+  animation: mWipeB 760ms var(--ease-signal) both;
+}
+
+@keyframes mWipeL {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes mWipeR {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes mWipeB {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mask {
+    opacity: 1;
+    animation: none !important;
+    clip-path: none !important;
+  }
+}

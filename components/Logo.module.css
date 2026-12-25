@@ -1,0 +1,31 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-12);
+  color: var(--ink-strong); /* couleur par défaut du mark + wordmark */
+}
+
+/* variantes de couleur */
+.light {
+  color: var(--ink-on-invert);
+}
+.dark {
+  color: var(--c-ink-900);
+}
+/* auto : suit le thème via --ink-strong (déjà défini par défaut) */
+
+.mark {
+  width: 1.65rem;
+  height: 1.85rem;
+  flex: none;
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-weight: var(--fw-semibold);
+  font-size: 1.16rem;
+  /* Casse mixte « ArchiNova » : tracking resserré (le 0.14em d'origine visait
+     le lettrage tout-capitales). */
+  letter-spacing: 0.005em;
+  line-height: 1;
+}

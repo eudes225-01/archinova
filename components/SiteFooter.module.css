@@ -1,0 +1,97 @@
+.footer {
+  /* Sombre fixe, comme Manifeste et Équipe : ne s'inverse pas en thème sombre */
+  --ink-on-invert: var(--c-paper-0);
+  background: var(--c-graphite-900);
+  color: var(--ink-on-invert);
+  padding-block: var(--section-y) var(--space-48);
+  /* pas de marge : chaque page finit déjà sur le padding de sa section */
+}
+
+.footer h2 {
+  color: var(--ink-on-invert);
+}
+.footer .overline {
+  color: color-mix(in srgb, var(--ink-on-invert) 58%, transparent);
+}
+
+/* ---- Grille de liens ---- */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-48);
+}
+.brandCol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  color: var(--ink-on-invert);
+}
+.tagline {
+  color: color-mix(in srgb, var(--ink-on-invert) 70%, transparent);
+  font-size: var(--fs-caption);
+  max-width: 30ch;
+}
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-16) var(--space-32);
+  margin-top: var(--space-12);
+}
+.social {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  font-family: var(--font-mono);
+  font-size: var(--fs-overline);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--ink-on-invert) 78%, transparent);
+  transition: color var(--dur-fast) var(--ease-standard);
+}
+.social:hover {
+  color: var(--accent);
+}
+.socialIcon {
+  flex: none;
+  transition: transform var(--dur-base) var(--ease-signal);
+}
+.social:hover .socialIcon {
+  transform: translateY(-1px) scale(1.08);
+}
+.linksCol ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  margin-top: var(--space-16);
+}
+.footLink {
+  color: color-mix(in srgb, var(--ink-on-invert) 78%, transparent);
+  font-size: var(--fs-caption);
+  transition: color var(--dur-fast) var(--ease-standard);
+}
+.footLink:hover {
+  color: var(--accent);
+}
+
+/* ---- Ligne légale ---- */
+.legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-12);
+  margin-top: var(--space-64);
+  font-family: var(--font-mono);
+  font-size: var(--fs-overline);
+  letter-spacing: var(--tracking-wide);
+  color: color-mix(in srgb, var(--ink-on-invert) 52%, transparent);
+}
+.slogan {
+  color: color-mix(in srgb, var(--accent) 88%, white);
+}
+
+@media (min-width: 720px) {
+  .grid {
+    grid-template-columns: 1.6fr 1fr 1fr;
+    gap: var(--space-64);
+  }
+}

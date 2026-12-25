@@ -1,0 +1,28 @@
+"use client";
+
+import { useState } from "react";
+import styles from "./WorkflowTabs.module.css";
+
+const steps = [
+  { number: "01", label: "Concevoir", title: "Poser les bases du projet.", text: "Clarifiez le besoin, le site et les objectifs. Nous traduisons cette vision en plans de construction lisibles et exploitables.", detail: "Plans · Architecture · Étude", icon: "⌂" },
+  { number: "02", label: "Quantifier", title: "Comprendre chaque quantité.", text: "À partir des plans, structurez les métrés et préparez une estimation adaptée aux matériaux et aux réalités locales.", detail: "Métrés · Quantités · Devis", icon: "⌖" },
+  { number: "03", label: "Planifier", title: "Préparer la suite avec méthode.", text: "Organisez les interventions et les besoins du chantier pour donner à l’équipe une direction claire.", detail: "Organisation · Étapes · Coordination", icon: "◷" },
+  { number: "04", label: "Réaliser", title: "Faire avancer le chantier.", text: "Suivez l’exécution et gardez le projet aligné avec les plans, les objectifs et les décisions prises.", detail: "Suivi · Contrôle · Accompagnement", icon: "↗" },
+];
+
+export function WorkflowTabs() {
+  const [active, setActive] = useState(0);
+  const step = steps[active];
+  return (
+    <div className={styles.wrap}>
+      <div className={styles.tabs} role="tablist" aria-label="Étapes de notre approche">
+        {steps.map((item, index) => <button type="button" role="tab" id={`workflow-tab-${index}`} aria-controls="workflow-panel" aria-selected={active === index} tabIndex={active === index ? 0 : -1} className={active === index ? styles.active : ""} onClick={() => setActive(index)} onKeyDown={(event) => { if (event.key === "ArrowRight" || event.key === "ArrowLeft") { event.preventDefault(); const next = (index + (event.key === "ArrowRight" ? 1 : steps.length - 1)) % steps.length; setActive(next); document.getElementById(`workflow-tab-${next}`)?.focus(); } }} key={item.number}><span>{item.number}</span>{item.label}</button>)}
+      </div>
+      <div className={styles.panel} role="tabpanel" id="workflow-panel" aria-labelledby={`workflow-tab-${active}`}>
+        <div className={styles.panelCopy}><p className={styles.panelEyebrow}>ÉTAPE {step.number} <span> / 04</span></p><h3>{step.title}</h3><p>{step.text}</p><div className={styles.detail}>{step.detail}</div></div>
+        <div className={styles.scene} aria-hidden="true"><div className={styles.sceneTop}><span>ARCHINOVA / PROCESSUS</span><span>{step.number} — 04</span></div><div className={styles.sceneDrawing}><span className={styles.sceneIcon}>{step.icon}</span><div className={styles.blueprint}><i /><i /><i /><i /><b /><em /><span /><small /></div><div className={styles.sceneCallout}><span>PHASE {step.number}</span><strong>{step.label}</strong><i /></div></div><div className={styles.sceneBottom}><span>PROJET · RÉSIDENCE A</span><span>ÉTUDE EN COURS</span></div></div>
+      </div>
+      <div className={styles.progress} aria-hidden="true"><span style={{ width: `${(active + 1) * 25}%` }} /></div>
+    </div>
+  );
+}

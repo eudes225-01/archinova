@@ -1,0 +1,169 @@
+.grid {
+  display: grid;
+  gap: var(--grid-gap);
+}
+
+.cardWrap {
+  perspective: 1100px;
+}
+
+.card {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--c-graphite-900);
+  color: var(--c-paper-0);
+  border: 1px solid var(--line-invert);
+  box-shadow: var(--shadow-2);
+  transform-style: preserve-3d;
+  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 360ms var(--ease-out), box-shadow 360ms var(--ease-out),
+    border-color 360ms var(--ease-standard);
+  cursor: pointer;
+}
+.card:hover {
+  box-shadow: 0 34px 64px -22px rgba(0, 0, 0, 0.62);
+  border-color: color-mix(in srgb, var(--c-signal-500) 55%, transparent);
+}
+
+/* image de fond (zoom au survol) */
+.media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.02);
+  transition: transform 600ms var(--ease-out);
+}
+.card:hover .media {
+  transform: scale(1.08);
+}
+
+/* voile sombre pour la lisibilité */
+.scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 13, 19, 0.2) 0%,
+    rgba(10, 13, 19, 0.35) 42%,
+    rgba(10, 13, 19, 0.92) 100%
+  );
+  transition: opacity 360ms var(--ease-standard);
+}
+
+/* spotlight orange qui suit le curseur */
+.glow {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 360ms var(--ease-standard);
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--c-signal-500) 50%, transparent),
+    transparent 60%
+  );
+  mix-blend-mode: screen;
+}
+.card:hover .glow {
+  opacity: 1;
+}
+
+.card:hover /* bloc titre + description — avance en 3D */
+.body {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 3;
+  padding: clamp(1.25rem, 0.9rem + 1.3vw, 1.9rem);
+  transform: translateZ(30px);
+}
+.title {
+  font-size: var(--fs-h3);
+  color: var(--c-paper-0);
+  line-height: var(--lh-snug);
+}
+.desc {
+  color: color-mix(in srgb, var(--c-paper-0) 86%, transparent);
+  margin-top: var(--space-12);
+  max-width: 34ch;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transform: translateY(10px);
+  transition: max-height 420ms var(--ease-out), opacity 320ms var(--ease-standard),
+    transform 420ms var(--ease-out);
+}
+.card:hover .desc {
+  max-height: 10rem;
+  opacity: 1;
+  transform: none;
+}
+
+/* Tablette : 2 colonnes nettes, sans décalage (évite 3 cartes à l'étroit) */
+@media (min-width: 620px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    align-items: start;
+  }
+}
+
+/* Desktop large : 3 colonnes en quinconce — moins « grille classique » */
+@media (min-width: 1000px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .cardWrap:nth-child(2) {
+    margin-top: var(--space-48);
+  }
+  .cardWrap:nth-child(3) {
+    margin-top: var(--space-96);
+  }
+}
+
+/* Écrans tactiles (mobile / tablette) : pas de survol possible →
+   description TOUJOURS visible (sinon contenu inaccessible), pas de tilt/spotlight */
+@media (hover: none), (pointer: coarse) {
+  .card,
+  .media {
+    transform: none !important;
+  }
+  .card:hover .media {
+    transform: scale(1.02);
+  }
+  .glow {
+    display: none;
+  }
+  .desc {
+    max-height: 12rem;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Mouvement réduit : pas de tilt / spotlight, description toujours visible */
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .media {
+    transform: none !important;
+    transition: none;
+  }
+  .glow {
+    display: none;
+  }
+  .desc {
+    max-height: none;
+    opacity: 1;
+    transform: none;
+  }
+  .cardWrap:nth-child(2),
+  .cardWrap:nth-child(3) {
+    margin-top: 0;
+  }
+}

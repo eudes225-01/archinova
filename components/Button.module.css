@@ -1,0 +1,64 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  font-family: var(--font-text);
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.01em;
+  border-radius: var(--radius-md);
+  border: var(--border-hair) solid transparent;
+  transition: background var(--dur-fast) var(--ease-standard),
+    color var(--dur-fast) var(--ease-standard),
+    border-color var(--dur-fast) var(--ease-standard),
+    transform var(--dur-fast) var(--ease-standard);
+  white-space: nowrap;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.md {
+  padding: var(--space-12) var(--space-24);
+  font-size: var(--fs-caption);
+}
+
+.lg {
+  padding: var(--space-16) var(--space-32);
+  font-size: var(--fs-body);
+}
+
+/* Variantes */
+.solid {
+  background: var(--accent);
+  color: var(--ink-on-signal);
+}
+.solid:hover {
+  background: var(--accent-hover);
+}
+
+.outline {
+  border-color: var(--line-strong);
+  color: var(--ink-strong);
+}
+.outline:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.ghost {
+  color: var(--ink-strong);
+  padding-inline: var(--space-8);
+}
+.ghost:hover {
+  color: var(--accent);
+}
+
+/* La flèche glisse légèrement au survol — mouvement « signal » discret */
+.arrow {
+  display: inline-block;
+  transition: transform var(--dur-base) var(--ease-signal);
+}
+.btn:hover .arrow {
+  transform: translate(2px, -2px);
+}

@@ -1,0 +1,171 @@
+/* ---- Panneaux d'interventions : un ouvert, les autres en bandes ---- */
+.services {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  margin-bottom: var(--space-96);
+}
+.panels {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+.panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--space-12);
+  min-height: 5rem;
+  padding: var(--space-24);
+  overflow: hidden;
+  text-align: left;
+  color: var(--c-paper-0);
+  background-color: var(--c-graphite-900);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  border: 0;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: min-height var(--dur-cine) var(--ease-signal),
+    flex-grow var(--dur-cine) var(--ease-signal);
+}
+/* Voile navy : lisibilité du texte, plus dense quand le panneau est replié */
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--c-graphite-900) 92%, transparent),
+    color-mix(in srgb, var(--c-ink-700) 55%, transparent) 70%
+  );
+  transition: opacity var(--dur-slow) var(--ease-standard);
+}
+.panel[aria-pressed="true"]::before {
+  opacity: 0.85;
+}
+.panel > * {
+  position: relative;
+}
+.panel:focus-visible {
+  outline: 2px solid var(--c-signal-500);
+  outline-offset: 3px;
+}
+.panel[aria-pressed="true"] {
+  min-height: 22rem;
+  cursor: default;
+}
+
+.panelTitle {
+  font-family: var(--font-display);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-h4);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-tight);
+}
+.panel[aria-pressed="true"] .panelTitle {
+  font-size: var(--fs-h3);
+  max-width: 14ch;
+}
+
+.panelBody {
+  display: none;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-16);
+}
+.panel[aria-pressed="true"] .panelBody {
+  display: flex;
+  animation: bodyIn var(--dur-slow) var(--ease-out) 180ms both;
+}
+.panelSummary {
+  max-width: 38ch;
+  line-height: var(--lh-snug);
+  color: color-mix(in srgb, var(--c-paper-0) 84%, transparent);
+}
+.panelState {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  font-family: var(--font-mono);
+  font-size: var(--fs-overline);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--c-paper-0);
+}
+.panelState::before {
+  content: "";
+  width: 0.6em;
+  height: 0.6em;
+  background: var(--c-signal-500);
+}
+
+@keyframes bodyIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* Bandes verticales au titre pivoté (ordinateur / tablette paysage) */
+@media (min-width: 820px) {
+  .panels {
+    flex-direction: row;
+    height: clamp(24rem, 52vh, 34rem);
+  }
+  .panel,
+  .panel[aria-pressed="true"] {
+    min-height: 0;
+  }
+  .panel {
+    flex: 1 1 0;
+    min-width: 5.5rem;
+  }
+  .panel[aria-pressed="true"] {
+    flex-grow: 5;
+    padding: var(--space-48);
+  }
+  .panel:not([aria-pressed="true"]) .panelTitle {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    white-space: nowrap;
+  }
+  .panel:not([aria-pressed="true"]):hover::before {
+    opacity: 0.8;
+  }
+}
+
+/* ---- Formulaire + voies directes ---- */
+.layout {
+  display: grid;
+  gap: var(--space-64);
+  align-items: start;
+}
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
+  scroll-margin-top: calc(var(--header-h) + var(--space-24));
+}
+.formTitle {
+  font-size: var(--fs-h3);
+}
+
+@media (min-width: 920px) {
+  .layout {
+    grid-template-columns: 1.6fr 1fr;
+    gap: var(--space-96);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .panel::before {
+    transition: none;
+  }
+  .panel[aria-pressed="true"] .panelBody {
+    animation: none;
+  }
+}

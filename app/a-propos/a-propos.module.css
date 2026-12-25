@@ -1,0 +1,21 @@
+.cols {
+  display: grid;
+  gap: var(--space-48);
+}
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+.colText {
+  color: var(--ink-body);
+  line-height: var(--lh-relaxed);
+  max-width: 42ch;
+}
+
+@media (min-width: 820px) {
+  .cols {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--grid-gap);
+  }
+}
