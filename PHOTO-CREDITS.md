@@ -18,3 +18,5 @@ Les photos d’architecture ci-dessous sont des photographies réelles fournies 
 - **Architecte étudiant des plans de construction** — image générée fournie par ArchiNova. Fichier : `public/brand/expertises-architecte-plans.png`.
 - **Collaboration autour de plans architecturaux** — image générée fournie par ArchiNova. Fichier : `public/brand/partenaires-collaboration-plans.png`.
 - **Architecte africain au travail sur plans 3D** — image générée fournie par ArchiNova. Fichier : `public/brand/solutions-bim-conception.png`.
+- **Ingénieur supervisant un chantier au coucher du soleil** — image générée fournie par ArchiNova. Fichier : `public/media/projets-supervision-chantier.png`.
+- **Architecte africain au travail sur plans** — image générée fournie par ArchiNova. Fichier : `public/media/ressources-architecte-plans.png`.
