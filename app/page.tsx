@@ -9,7 +9,7 @@ const tools = [
   { number: "01", title: "Plans de construction", text: "Des plans pensés pour guider les décisions et faciliter le passage à l’exécution.", href: "/expertises" },
   { number: "02", title: "Métrés et estimations", text: "Structurez les quantités de votre projet avec Civil Estimator, en francs CFA.", href: "/solutions/civil-estimator" },
   { number: "03", title: "Accompagnement chantier", text: "Gardez une lecture claire des étapes, des besoins et de l’avancement du projet.", href: "/contact" },
-  { number: "04", title: "Formation et certification", text: "Développez vos compétences avec les parcours ArchiNova Academy.", href: "/ressources" },
+  { number: "04", title: "Formation et certification", text: "Développez vos compétences avec les parcours ArchiNova Academy.", href: "https://archinova-academy.site" },
 ];
 
 export default function HomePage() {
