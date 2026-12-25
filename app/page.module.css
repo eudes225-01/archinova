@@ -40,3 +40,5 @@
 .featureVisual figcaption{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:11px 14px;color:#25364a;background:#faf9f7eF;font:600 .62rem var(--font-text);letter-spacing:.02em}
 @media(max-width:820px){.heroPhoto{max-width:700px;min-height:0;margin-inline:auto}}
 @media(max-width:560px){.heroPhoto{aspect-ratio:1.15}.heroPhoto figcaption{left:14px;bottom:14px}.featureVisual{aspect-ratio:1.05}}
+
+.noteMark{display:flex;align-items:center;justify-content:center;width:112px;height:54px;flex:none}.noteMark :global(img){width:108px;height:72px}.ctaMark{transform:scale(2.5)}

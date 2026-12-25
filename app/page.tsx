@@ -27,7 +27,7 @@ export default function HomePage() {
               <Link className={styles.primary} href="/contact">Présenter un besoin <span aria-hidden="true">↗</span></Link>
               <Link className={styles.secondary} href="#solutions">Explorer nos solutions <span aria-hidden="true">↓</span></Link>
             </div>
-            <div className={styles.heroNote}><span className={styles.noteMark}><Logo markOnly variant="light" /></span><span>Un bon chantier commence<br />par un bon plan.</span></div>
+            <div className={styles.heroNote}><span className={styles.noteMark}><Logo variant="light" /></span><span>Un bon chantier commence<br />par un bon plan.</span></div>
           </div>
           <figure className={styles.heroPhoto}>
             <Image src="/brand/architecture-gdiz.jpg" alt="Chantier de construction à Glo-Djigbé, au Bénin" fill priority sizes="(max-width: 820px) 100vw, 52vw" />
@@ -67,7 +67,7 @@ export default function HomePage() {
 
       <section className={styles.feature} aria-labelledby="feature-title"><div className={`container--wide ${styles.featureInner}`}><div className={styles.featureText}><p className={styles.eyebrow}>L’outil ArchiNova</p><p className={styles.featureTag}>Disponible · Bénin & UEMOA</p><h2 id="feature-title">{featured.name}<br /><em>l’estimation, simplifiée.</em></h2><p>{featured.summary} Passez du relevé sur plan à un devis quantitatif estimatif, avec des calculs adaptés à vos dimensions.</p><ul>{featured.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul><Link className={styles.primary} href={`/solutions/${featured.slug}`}>Découvrir Civil Estimator <span aria-hidden="true">↗</span></Link></div><figure className={styles.featureVisual}><Image src="/brand/civilestimator-parcours.png" alt="Capture réelle de l’interface CivilEstimator et de son parcours de lecture de plans" fill sizes="(max-width: 820px) 90vw, 45vw" /><figcaption>Interface CivilEstimator · capture fournie par ArchiNova</figcaption></figure></div></section>
 
-      <section className={`section ${styles.ctaSection}`}><div className={`container--wide ${styles.ctaInner}`}><div><p className={styles.eyebrow}>Votre prochain projet commence ici</p><h2>Parlons de ce que<br />vous voulez construire.</h2></div><Link className={styles.ctaButton} href="/contact">Échanger avec ArchiNova <span aria-hidden="true">↗</span></Link><span className={styles.ctaMark}><Logo markOnly variant="light" /></span></div></section>
+      <section className={`section ${styles.ctaSection}`}><div className={`container--wide ${styles.ctaInner}`}><div><p className={styles.eyebrow}>Votre prochain projet commence ici</p><h2>Parlons de ce que<br />vous voulez construire.</h2></div><Link className={styles.ctaButton} href="/contact">Échanger avec ArchiNova <span aria-hidden="true">↗</span></Link><span className={styles.ctaMark}><Logo variant="dark" /></span></div></section>
     </>
   );
 }
