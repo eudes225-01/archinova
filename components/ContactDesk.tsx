@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { contactReasons, services, whatsappFor } from "@/lib/site";
-import { bgSet } from "@/lib/media";
 import { LeadForm } from "./LeadForm";
 import styles from "./ContactDesk.module.css";
 
@@ -29,9 +28,9 @@ export function ContactDesk({ aside }: { aside: React.ReactNode }) {
                 key={s.id}
                 type="button"
                 aria-pressed={on}
-                className={`bg-set ${styles.panel}`}
+                className={styles.panel}
                 onClick={() => setTopic(s.title)}
-                style={bgSet(s.image)}
+                style={{ backgroundImage: `url("${s.image}")` }}
               >
                 <span className={styles.panelTitle}>{s.title}</span>
                 <span className={styles.panelBody} aria-hidden={!on}>

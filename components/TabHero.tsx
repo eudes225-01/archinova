@@ -1,13 +1,14 @@
 import { Button } from "./Button";
 import { Mask } from "./Mask";
-import { bgSet } from "@/lib/media";
+import Image from "next/image";
 import styles from "./TabHero.module.css";
 
 type Cta = { label: string; href: string };
 
 type TabHeroProps = {
-  /** base path sans extension — ex. "/brand/expertises-hero" (avif + webp + jpg) */
+  /** Chemin d’un visuel photo local. */
   image: string;
+  imageAlt: string;
   kicker: string;
   title: React.ReactNode;
   lead: string;
@@ -22,6 +23,7 @@ type TabHeroProps = {
  */
 export function TabHero({
   image,
+  imageAlt,
   kicker,
   title,
   lead,
@@ -30,11 +32,9 @@ export function TabHero({
 }: TabHeroProps) {
   return (
     <section className={styles.hero} aria-labelledby="tab-h">
-      <div
-        className={`bg-set ${styles.heroMedia}`}
-        style={bgSet(image)}
-        aria-hidden="true"
-      />
+      <div className={styles.heroMedia}>
+        <Image src={image} alt={imageAlt} fill sizes="100vw" priority />
+      </div>
       <div className={`container--wide ${styles.heroInner}`}>
         <Mask as="p" className={styles.kicker}>
           {kicker}

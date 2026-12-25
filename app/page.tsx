@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Logo } from "@/components/Logo";
 import { WorkflowTabs } from "@/components/WorkflowTabs";
 import { solutions } from "@/data/solutions";
@@ -28,20 +29,10 @@ export default function HomePage() {
             </div>
             <div className={styles.heroNote}><span className={styles.noteMark}><Logo markOnly variant="light" /></span><span>Un bon chantier commence<br />par un bon plan.</span></div>
           </div>
-          <div className={styles.demo} aria-label="Aperçu d’un projet de construction">
-            <div className={styles.demoTop}><span className={styles.demoBrand}><Logo variant="dark" /></span><span className={styles.demoStatus}><i /> Projet en étude</span><span className={styles.demoDots}>•••</span></div>
-            <div className={styles.demoBody}>
-              <aside className={styles.demoRail} aria-hidden="true"><span className={styles.railActive}>⌂</span><span>▤</span><span>⌖</span><span>◷</span></aside>
-              <div className={styles.planCanvas}>
-                <div className={styles.planHeader}><div><small>PROJET RÉSIDENTIEL</small><strong>Résidence A · Avant-projet</strong></div><span>PLAN 01 / 04</span></div>
-                <div className={styles.planDrawing} aria-hidden="true"><div className={styles.planHouse}><b /><i /><em /><span /><small /><strong /></div><div className={`${styles.measure} ${styles.measureA}`}>12,40 m</div><div className={`${styles.measure} ${styles.measureB}`}>8,60 m</div><div className={styles.planCross}>+</div></div>
-                <div className={styles.planFooter}><span><i /> Plan architectural</span><span>Échelle 1:100</span><span>Modifié aujourd’hui</span></div>
-              </div>
-              <div className={styles.demoPanel}><small>RÉCAPITULATIF</small><strong>Votre projet, en clair.</strong><div className={styles.metric}><span>Surface estimée</span><b>124,8 <small>m²</small></b></div><div className={styles.metric}><span>Lots étudiés</span><b>08</b></div><div className={styles.miniBars}><i /><i /><i /><i /><i /><i /><i /><i /></div><span className={styles.panelFoot}><i /> Données de projet structurées</span></div>
-            </div>
-            <div className={styles.demoBottom}><span><b>ARCHINOVA / 01</b> — Maquette illustrative</span><span>CONCEVOIR · ESTIMER · RÉALISER</span></div>
-            <div className={styles.demoCaption}><span className={styles.captionIcon}>↗</span><span>Des décisions plus lisibles,<br />à chaque étape du projet.</span></div>
-          </div>
+          <figure className={styles.heroPhoto}>
+            <Image src="/brand/architecture-gdiz.jpg" alt="Chantier de construction à Glo-Djigbé, au Bénin" fill priority sizes="(max-width: 820px) 100vw, 52vw" />
+            <figcaption><span>CHANTIER DE GLO-DJIGBÉ</span><strong>Une vision concrète du terrain.</strong></figcaption>
+          </figure>
         </div>
         <div className={styles.heroFoot}><span>Lokossa · Bénin</span><a href="#parcours">Découvrir notre approche <span aria-hidden="true">↓</span></a><span>01 — 04</span></div>
       </section>
@@ -74,7 +65,7 @@ export default function HomePage() {
         <div className={`container--wide ${styles.toolsInner}`}><div className={styles.toolsHeading}><div><p className={styles.eyebrow}>L’écosystème ArchiNova</p><h2 id="tools-title">Les bons outils<br />pour mieux bâtir.</h2></div><p>Une expertise de terrain, soutenue par des solutions conçues pour les réalités de vos projets.</p></div><div className={styles.toolGrid}>{tools.map((tool) => <Link href={tool.href} className={styles.toolCard} key={tool.number}><span className={styles.toolNumber}>{tool.number}</span><span className={styles.toolArrow} aria-hidden="true">↗</span><h3>{tool.title}</h3><p>{tool.text}</p><span className={styles.toolMore}>Découvrir <span aria-hidden="true">→</span></span></Link>)}</div></div>
       </section>
 
-      <section className={styles.feature} aria-labelledby="feature-title"><div className={`container--wide ${styles.featureInner}`}><div className={styles.featureText}><p className={styles.eyebrow}>L’outil ArchiNova</p><p className={styles.featureTag}>Disponible · Bénin & UEMOA</p><h2 id="feature-title">{featured.name}<br /><em>l’estimation, simplifiée.</em></h2><p>{featured.summary} Passez du relevé sur plan à un devis quantitatif estimatif, avec des calculs adaptés à vos dimensions.</p><ul>{featured.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul><Link className={styles.primary} href={`/solutions/${featured.slug}`}>Découvrir Civil Estimator <span aria-hidden="true">↗</span></Link></div><div className={styles.featureVisual}><div className={styles.sheet}><div className={styles.sheetTop}><Logo variant="dark" /><span>DEVIS QUANTITATIF</span></div><h3>Récapitulatif du projet</h3><p>Résidence A · Estimation des travaux</p><div className={styles.sheetLine}><span>Désignation</span><span>Quantité</span><span>Unité</span></div>{[["Béton de fondation", "8,40", "m³"], ["Maçonnerie", "126,00", "m²"], ["Enduit intérieur", "248,50", "m²"]].map((row) => <div className={styles.sheetLine} key={row[0]}><span>{row[0]}</span><b>{row[1]}</b><span>{row[2]}</span></div>)}<div className={styles.sheetTotal}><span>Montant estimatif</span><b>2 480 000 <small>FCFA</small></b></div><div className={styles.sheetSeal}>CE <span>CIVIL<br />ESTIMATOR</span></div></div><span className={styles.visualLabel}>UNE ESTIMATION PLUS STRUCTURÉE</span></div></div></section>
+      <section className={styles.feature} aria-labelledby="feature-title"><div className={`container--wide ${styles.featureInner}`}><div className={styles.featureText}><p className={styles.eyebrow}>L’outil ArchiNova</p><p className={styles.featureTag}>Disponible · Bénin & UEMOA</p><h2 id="feature-title">{featured.name}<br /><em>l’estimation, simplifiée.</em></h2><p>{featured.summary} Passez du relevé sur plan à un devis quantitatif estimatif, avec des calculs adaptés à vos dimensions.</p><ul>{featured.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul><Link className={styles.primary} href={`/solutions/${featured.slug}`}>Découvrir Civil Estimator <span aria-hidden="true">↗</span></Link></div><figure className={styles.featureVisual}><Image src="/brand/civilestimator-parcours.png" alt="Capture réelle de l’interface CivilEstimator et de son parcours de lecture de plans" fill sizes="(max-width: 820px) 90vw, 45vw" /><figcaption>Interface CivilEstimator · capture fournie par ArchiNova</figcaption></figure></div></section>
 
       <section className={`section ${styles.ctaSection}`}><div className={`container--wide ${styles.ctaInner}`}><div><p className={styles.eyebrow}>Votre prochain projet commence ici</p><h2>Parlons de ce que<br />vous voulez construire.</h2></div><Link className={styles.ctaButton} href="/contact">Échanger avec ArchiNova <span aria-hidden="true">↗</span></Link><span className={styles.ctaMark}><Logo markOnly variant="light" /></span></div></section>
     </>

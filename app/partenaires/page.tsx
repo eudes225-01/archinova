@@ -44,7 +44,8 @@ export default function PartenairesPage() {
   return (
     <>
       <TabHero
-        image="/brand/hero"
+        image="/brand/architecture-bceao.jpg"
+        imageAlt="Tour BCEAO à Cotonou, au Bénin"
         kicker="Partenaires"
         title={
           <>

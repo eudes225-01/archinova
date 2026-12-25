@@ -18,6 +18,9 @@
   background-size: cover;
   background-position: center;
 }
+.heroMedia img {
+  object-fit: cover;
+}
 .heroMedia::after {
   content: "";
   position: absolute;

@@ -1,9 +1,9 @@
 "use client";
 
 import type { PointerEvent } from "react";
+import Image from "next/image";
 import { Reveal } from "./Reveal";
 import { services } from "@/lib/site";
-import { bgSet } from "@/lib/media";
 import styles from "./ServiceCards.module.css";
 
 /**
@@ -39,11 +39,7 @@ export function ServiceCards() {
             onPointerMove={handleMove}
             onPointerLeave={handleLeave}
           >
-            <span
-              className={`bg-set ${styles.media}`}
-              style={bgSet(s.image)}
-              aria-hidden="true"
-            />
+            <Image className={styles.media} src={s.image} alt="" fill sizes="(max-width: 620px) 90vw, 30vw" />
             <span className={styles.scrim} aria-hidden="true" />
             <span className={styles.glow} aria-hidden="true" />
             <div className={styles.body}>

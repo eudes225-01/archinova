@@ -1,31 +1,9 @@
-.logo {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-12);
-  color: var(--ink-strong); /* couleur par défaut du mark + wordmark */
-}
-
-/* variantes de couleur */
-.light {
-  color: var(--ink-on-invert);
-}
-.dark {
-  color: var(--c-ink-900);
-}
-/* auto : suit le thème via --ink-strong (déjà défini par défaut) */
-
-.mark {
-  width: 1.65rem;
-  height: 1.85rem;
-  flex: none;
-}
-
-.wordmark {
-  font-family: var(--font-display);
-  font-weight: var(--fw-semibold);
-  font-size: 1.16rem;
-  /* Casse mixte « ArchiNova » : tracking resserré (le 0.14em d'origine visait
-     le lettrage tout-capitales). */
-  letter-spacing: 0.005em;
-  line-height: 1;
-}
+.logo{display:inline-flex;align-items:center;flex:none;line-height:0;color:var(--ink-strong)}
+.logoImage{display:block;width:108px;height:72px;object-fit:contain;object-position:center}
+.darkImage{display:block}.lightImage{display:none}
+.light{color:var(--ink-on-invert)}
+.dark{color:var(--c-ink-900)}
+.auto .darkImage{display:block}.auto .lightImage{display:none}
+.mark{width:1.65rem;height:1.85rem;flex:none}
+@media(prefers-color-scheme:dark){.auto .darkImage{display:none}.auto .lightImage{display:block}}
+@media(max-width:920px){.logoImage{width:80px;height:54px}}

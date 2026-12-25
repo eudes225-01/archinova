@@ -23,6 +23,8 @@
   position: relative;
 }
 .shot {
+  position: relative;
+  overflow: hidden;
   aspect-ratio: 3 / 4;
   border-radius: var(--radius-lg);
   background-color: #11151e;
@@ -30,6 +32,7 @@
   background-position: center;
   box-shadow: var(--shadow-3);
 }
+.shot img { object-fit: cover; }
 @media (min-width: 860px) {
   .block {
     grid-template-columns: 1.15fr 1fr;

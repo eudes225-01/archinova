@@ -66,21 +66,21 @@ export const services: Service[] = [
     title: "Plans de construction",
     summary:
       "Concevoir des plans clairs et exploitables, point de départ d'un chantier maîtrisé.",
-    image: "/brand/svc-plans.jpg",
+    image: "/brand/architecture-plans.jpg",
   },
   {
     id: "metres",
     title: "Calcul de métrés",
     summary:
       "Quantifier précisément les ouvrages pour fiabiliser les budgets et les approvisionnements.",
-    image: "/brand/svc-metres.jpg",
+    image: "/brand/architecture-gdiz.jpg",
   },
   {
     id: "suivi",
     title: "Suivi de chantier",
     summary:
       "Accompagner l'exécution pour une conduite de projet sûre et professionnelle.",
-    image: "/brand/svc-suivi.jpg",
+    image: "/brand/architecture-bceao.jpg",
   },
 ];
 

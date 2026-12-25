@@ -49,6 +49,6 @@ export const solutions: Solution[] = [
       "Plans par type — fondation, étages, coupe, plomberie, électricité, poutraison, toiture, coffrage — lus et calculés séparément.",
     ],
     context: "Bénin · UEMOA · FCFA",
-    image: "/brand/civilestimator-mockup.jpg",
+    image: "/brand/civilestimator-parcours.png",
   },
 ];

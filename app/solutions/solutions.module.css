@@ -19,6 +19,9 @@
   background-size: cover;
   background-position: center;
 }
+.heroMedia img {
+  object-fit: cover;
+}
 .heroMedia::after {
   content: "";
   position: absolute;
@@ -180,12 +183,18 @@
   position: relative;
 }
 .shot {
+  position: relative;
+  overflow: hidden;
   aspect-ratio: 16 / 10;
   border-radius: var(--radius-lg);
   background-color: #11151e;
   background-size: cover;
   background-position: center;
   box-shadow: var(--shadow-3);
+}
+.shot img {
+  object-fit: contain;
+  background: var(--surface-raised);
 }
 
 /* ===================== ET APRÈS ===================== */

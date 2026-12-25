@@ -73,6 +73,7 @@ export function SiteFooter() {
           <p>
             © {year} {site.name} — {contact.location}. Tous droits réservés.
           </p>
+          <Link href="/credits-visuels" className={styles.footLink}>Crédits des visuels</Link>
           <p className={styles.slogan}>{site.tagline}</p>
         </div>
       </div>

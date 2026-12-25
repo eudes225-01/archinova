@@ -208,21 +208,6 @@ h4 {
   border: 0;
 }
 
-/* Image de fond multi-format — variables posées par bgSet() (lib/media.ts).
-   JPG par défaut ; AVIF → WebP → JPG là où `image-set(… type())` est compris. */
-.bg-set {
-  background-image: var(--bg-jpg);
-}
-@supports (background-image: image-set(url("x.avif") type("image/avif"))) {
-  .bg-set {
-    background-image: image-set(
-      var(--bg-avif) type("image/avif"),
-      var(--bg-webp) type("image/webp"),
-      var(--bg-jpg) type("image/jpeg")
-    );
-  }
-}
-
 /* Masquer visuellement mais garder pour lecteurs d'écran */
 .visually-hidden {
   position: absolute;

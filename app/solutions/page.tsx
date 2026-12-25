@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Button } from "@/components/Button";
 import { Mask } from "@/components/Mask";
 import { solutions } from "@/data/solutions";
-import { bgSet } from "@/lib/media";
 import styles from "./solutions.module.css";
 
 export const metadata: Metadata = {
@@ -23,7 +23,7 @@ export default function SolutionsPage() {
     <>
       {/* HERO — product-led, modèle de l'accueil, motion propre (clip-wipe) */}
       <section className={styles.hero} aria-labelledby="sol-h">
-        <div className={`bg-set ${styles.heroMedia}`} style={bgSet("/brand/hero-4")} aria-hidden="true" />
+        <div className={styles.heroMedia} aria-hidden="true"><Image src="/brand/architecture-gdiz.jpg" alt="" fill sizes="100vw" priority /></div>
         <div className={`container--wide ${styles.heroInner}`}>
           <Mask as="p" className={styles.kicker}>
             Solutions numériques
@@ -101,11 +101,9 @@ export default function SolutionsPage() {
 
             <Mask from="right" delay={120} className={styles.visual}>
               {sol.image ? (
-                <div
-                  className={`bg-set ${styles.shot}`}
-                  aria-hidden="true"
-                  style={bgSet(sol.image)}
-                />
+                <div className={styles.shot}>
+                  <Image src={sol.image} alt={`Capture de l’interface ${sol.name}`} fill sizes="(max-width: 860px) 100vw, 45vw" />
+                </div>
               ) : null}
             </Mask>
           </article>

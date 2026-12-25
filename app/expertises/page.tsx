@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Mask } from "@/components/Mask";
 import { TabHero } from "@/components/TabHero";
 import { services } from "@/lib/site";
-import { bgSet } from "@/lib/media";
 import styles from "./expertises.module.css";
 
 export const metadata: Metadata = {
@@ -15,7 +15,8 @@ export default function ExpertisesPage() {
   return (
     <>
       <TabHero
-        image="/brand/expertises-hero"
+        image="/brand/architecture-plans.jpg"
+        imageAlt="Plan architectural imprimé et instruments de dessin"
         kicker="Expertises"
         title={
           <>
@@ -39,11 +40,9 @@ export default function ExpertisesPage() {
               </Mask>
             </div>
             <Mask from="right" delay={120} className={styles.visual}>
-              <div
-                className={`bg-set ${styles.shot}`}
-                aria-hidden="true"
-                style={bgSet(s.image)}
-              />
+              <div className={styles.shot}>
+                <Image src={s.image} alt={s.title} fill sizes="(max-width: 860px) 100vw, 45vw" />
+              </div>
             </Mask>
           </article>
         ))}

@@ -12,11 +12,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/partenaires",
     "/a-propos",
     "/contact",
+    "/credits-visuels",
   ];
   return routes.map((path) => ({
     url: `${base}${path}`,
     lastModified: now,
     changeFrequency: "monthly",
-    priority: path === "" ? 1 : 0.7,
+    priority: path === "" ? 1 : path === "/credits-visuels" ? 0.2 : 0.7,
   }));
 }
