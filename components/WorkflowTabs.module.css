@@ -4,20 +4,3 @@
 @media(prefers-reduced-motion:reduce){.tabs button,.progress span{transition:none}}
 
 .sceneDrawing[data-photographic="true"]{background:#e8eceb}.scenePhoto{object-fit:cover;object-position:center 54%}.sceneDrawing[data-photographic="true"]::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#17283b18,transparent 42%,#17283b12);pointer-events:none}
-
-/* Finition plus éditoriale des quatre étapes */
-.tabs{gap:10px;border-bottom:0}
-.tabs button{min-width:0;min-height:48px;padding:11px 14px;background:#eef0ef;border:1px solid #d8ddde;border-radius:4px;gap:11px}
-.tabs button:hover{background:#e8ebea}
-.tabs button.active{background:#e6e9e8;border-color:#cbd1d2}
-.tabs button.active::after{left:12px;right:12px;bottom:-1px;height:3px}
-.tabs button span{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:3px;background:#dfe3e2;color:#526171}
-.tabs button.active span{background:#fff;color:#b54812}
-.detail{display:inline-flex;align-items:center;max-width:100%;margin-top:20px;padding:9px 12px;border:1px solid #d8ddde;border-radius:3px;background:#eef0ef;color:#4d5d69;line-height:1.4}
-.sceneIcon{width:42px;height:42px;border:1px solid #fff9;background:#f4f3ef;color:#c7490a;border-radius:8px;box-shadow:0 5px 16px #16253630}
-.sceneIcon svg{width:22px;height:22px;display:block}
-.sceneCallout{min-width:130px;gap:5px;padding:12px 14px;background:rgba(239,241,240,.97);color:#25364a;border:1px solid #fff;box-shadow:0 8px 24px #16253630}
-.sceneCallout span{color:#7b8790;font-size:.5rem}
-.sceneCallout strong{font-size:.9rem}
-.sceneCallout i{width:30px;height:3px}
-@media(max-width:560px){.tabs{gap:8px}.tabs button{min-height:44px;padding:9px 10px;gap:8px}.tabs button span{width:22px;height:22px}.sceneCallout{min-width:112px;padding:9px 11px}.detail{font-size:.62rem}}
