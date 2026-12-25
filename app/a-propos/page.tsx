@@ -29,8 +29,8 @@ export default function AProposPage() {
   return (
     <>
       <TabHero
-        image="/brand/architecture-hero.jpg"
-        imageAlt="Bâtiment en béton photographié en contre-plongée"
+        image="/brand/a-propos-villa-tropicale.png"
+        imageAlt="Villa contemporaine dans un environnement tropical"
         kicker="À propos"
         title={
           <>

@@ -30,7 +30,7 @@ export default function HomePage() {
             <div className={styles.heroNote}><span className={styles.noteMark}><Logo variant="light" /></span><span>Un bon chantier commence<br />par un bon plan.</span></div>
           </div>
           <figure className={styles.heroPhoto}>
-            <Image src="/brand/architecture-gdiz.jpg" alt="Chantier de construction à Glo-Djigbé, au Bénin" fill priority sizes="(max-width: 820px) 100vw, 52vw" />
+            <Image src="/brand/accueil-superviseur-chantier.png" alt="Superviseur observant un chantier de construction au Bénin" fill priority sizes="(max-width: 820px) 100vw, 52vw" />
             <figcaption><span>CHANTIER DE GLO-DJIGBÉ</span><strong>Une vision concrète du terrain.</strong></figcaption>
           </figure>
         </div>

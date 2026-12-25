@@ -15,8 +15,8 @@ export default function ExpertisesPage() {
   return (
     <>
       <TabHero
-        image="/brand/architecture-plans.jpg"
-        imageAlt="Plan architectural imprimé et instruments de dessin"
+        image="/brand/expertises-architecte-plans.png"
+        imageAlt="Architecte étudiant un plan de construction"
         kicker="Expertises"
         title={
           <>

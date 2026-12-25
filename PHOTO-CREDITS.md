@@ -13,3 +13,7 @@ Les photos d’architecture ci-dessous sont des photographies réelles fournies 
 - **Plans d’architecture en cours de traçage** — image générée fournie par ArchiNova. Fichier : `public/brand/plans-en-cours-de-tracage.png`.
 - **Collaboration sur plans architecturaux** — image générée fournie par ArchiNova. Fichier : `public/brand/collaboration-plans-architecturaux.png`.
 - **Chantier de construction en plein air** — image générée fournie par ArchiNova. Fichier : `public/brand/chantier-construction-plein-air.png`.
+- **Superviseur sur chantier de construction** — image générée fournie par ArchiNova. Fichier : `public/brand/accueil-superviseur-chantier.png`.
+- **Villa moderne tropicale sous ciel bleu** — image générée fournie par ArchiNova. Fichier : `public/brand/a-propos-villa-tropicale.png`.
+- **Architecte étudiant des plans de construction** — image générée fournie par ArchiNova. Fichier : `public/brand/expertises-architecte-plans.png`.
+- **Collaboration autour de plans architecturaux** — image générée fournie par ArchiNova. Fichier : `public/brand/partenaires-collaboration-plans.png`.
