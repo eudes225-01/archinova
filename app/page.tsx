@@ -46,6 +46,22 @@ export default function HomePage() {
         <div className={styles.heroFoot}><span>Lokossa · Bénin</span><a href="#parcours">Découvrir notre approche <span aria-hidden="true">↓</span></a><span>01 — 04</span></div>
       </section>
 
+      <section className={styles.demoSection} id="demo" aria-labelledby="demo-title">
+        <div className={`container--wide ${styles.demoSectionInner}`}>
+          <div className={styles.demoSectionHead}>
+            <div><p className={styles.eyebrow}>Démonstration produit</p><h2 id="demo-title">CivilEstimator<br /><em>en action.</em></h2></div>
+            <div className={styles.demoSectionAside}><p>Découvrez l’interface de l’outil ArchiNova pour le métré et l’estimation de vos projets de construction.</p><Link className={styles.textLink} href={featured.externalUrl ?? `/solutions/${featured.slug}`} target="_blank" rel="noopener noreferrer">Ouvrir CivilEstimator <span aria-hidden="true">↗</span></Link></div>
+          </div>
+          <div className={styles.productDemo}>
+            <video controls autoPlay muted loop playsInline preload="metadata" poster="/brand/civilestimator-parcours.png" aria-label="Démonstration vidéo de CivilEstimator">
+              <source src="/video/civilestimator.mp4" type="video/mp4" />
+              Votre navigateur ne peut pas lire cette vidéo. Ouvrez CivilEstimator pour découvrir l’application.
+            </video>
+            <div className={styles.demoVideoLabel}><span><i /> DÉMO CIVILESTIMATOR</span><span>PRÉSENTATION DE L’APPLICATION</span></div>
+          </div>
+        </div>
+      </section>
+
       <section className={styles.proof} aria-label="Notre approche">
         <div className={`container--wide ${styles.proofInner}`}><p>Les bons projets s’appuient sur</p><span>UNE VISION CLAIRE</span><span>DES QUANTITÉS FIABLES</span><span>UN SUIVI STRUCTURÉ</span><span>DES OUTILS ADAPTÉS</span></div>
       </section>

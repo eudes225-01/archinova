@@ -1,5 +1,4 @@
-/* Bandeau Collaboration — sombre fixe (graphite + crème), comme Manifeste et
-   Équipe : ne s'inverse pas avec le thème. */
+/* Bandeau Collaboration — sombre fixe (bleu nuit + crème). */
 .band {
   --cream: var(--c-paper-0);
   display: grid;

@@ -1,5 +1,5 @@
 .footer {
-  /* Sombre fixe, comme Manifeste et Équipe : ne s'inverse pas en thème sombre */
+  /* Bleu nuit fixe, cohérent avec les sections de marque. */
   --ink-on-invert: var(--c-paper-0);
   background: var(--c-graphite-900);
   color: var(--ink-on-invert);
