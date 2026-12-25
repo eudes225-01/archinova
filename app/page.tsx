@@ -34,7 +34,7 @@ export default function HomePage() {
               <aside className={styles.demoRail} aria-hidden="true"><span className={styles.railActive}>⌂</span><span>▤</span><span>⌖</span><span>◷</span></aside>
               <div className={styles.planCanvas}>
                 <div className={styles.planHeader}><div><small>PROJET RÉSIDENTIEL</small><strong>Résidence A · Avant-projet</strong></div><span>PLAN 01 / 04</span></div>
-                <div className={styles.planDrawing} aria-hidden="true"><div className={styles.planHouse}><b /><i /><em /><span /><small /><strong /></div><div className={styles.measure measureA}>12,40 m</div><div className={styles.measure measureB}>8,60 m</div><div className={styles.planCross}>+</div></div>
+                <div className={styles.planDrawing} aria-hidden="true"><div className={styles.planHouse}><b /><i /><em /><span /><small /><strong /></div><div className={`${styles.measure} ${styles.measureA}`}>12,40 m</div><div className={`${styles.measure} ${styles.measureB}`}>8,60 m</div><div className={styles.planCross}>+</div></div>
                 <div className={styles.planFooter}><span><i /> Plan architectural</span><span>Échelle 1:100</span><span>Modifié aujourd’hui</span></div>
               </div>
               <div className={styles.demoPanel}><small>RÉCAPITULATIF</small><strong>Votre projet, en clair.</strong><div className={styles.metric}><span>Surface estimée</span><b>124,8 <small>m²</small></b></div><div className={styles.metric}><span>Lots étudiés</span><b>08</b></div><div className={styles.miniBars}><i /><i /><i /><i /><i /><i /><i /><i /></div><span className={styles.panelFoot}><i /> Données de projet structurées</span></div>
