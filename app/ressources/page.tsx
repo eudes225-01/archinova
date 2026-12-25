@@ -1,17 +1,21 @@
 import type { Metadata } from "next";
-import { PlaceholderPage } from "@/components/PlaceholderPage";
+import { TabHero } from "@/components/TabHero";
 
-export const metadata: Metadata = { title: "Ressources — ArchiNova" };
+export const metadata: Metadata = {
+  title: "Ressources",
+  description: "Conseils et ressources ArchiNova autour de la construction et du génie civil.",
+};
 
 export default function RessourcesPage() {
   return (
-    <PlaceholderPage
-      eyebrow="Ressources"
-      title="Partage & conseils"
-      intent="Un espace de partage, de conseils et de découverte autour de la construction, du génie civil et des solutions innovantes dans le BTP. Articles, tutoriels et documents techniques y seront publiés dès que leur contenu sera disponible."
+    <TabHero
       image="/media/ressources-architecte-plans.png"
-      imageAlt="Architecte africain étudiant des plans de bâtiment et un modèle 3D sur écran"
-      maintenance
+      imageAlt="Architecte africain travaillant sur des plans et un modèle 3D"
+      kicker="Ressources"
+      title={<>Partager le savoir, <em>mieux bâtir</em>.</>}
+      lead="Conseils, articles et ressources pratiques autour de la construction, du génie civil et des outils numériques du BTP."
+      notice="Les ressources seront publiées ici au fur et à mesure de leur disponibilité."
+      primary={{ label: "Présenter un besoin", href: "/contact" }}
     />
   );
 }

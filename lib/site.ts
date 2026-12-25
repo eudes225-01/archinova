@@ -40,6 +40,8 @@ export const immersiveRoutes = new Set<string>([
   "/",
   "/solutions",
   "/expertises",
+  "/projets",
+  "/ressources",
   "/a-propos",
   "/partenaires",
 ]);

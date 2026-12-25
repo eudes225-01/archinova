@@ -65,6 +65,28 @@
   line-height: var(--lh-snug);
   max-width: 48ch;
 }
+.heroNotice {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--space-12);
+  max-width: 52ch;
+  margin-top: var(--space-16);
+  padding: var(--space-12) var(--space-16);
+  border: 1px solid rgba(255, 255, 255, .24);
+  border-radius: var(--radius-md);
+  color: rgba(255, 255, 255, .86);
+  font-size: .78rem;
+  line-height: 1.5;
+  background: rgba(24, 37, 52, .34);
+}
+.heroNotice span {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin-top: .38rem;
+  border-radius: 50%;
+  background: var(--c-signal-400);
+}
 .heroActions {
   display: flex;
   align-items: center;

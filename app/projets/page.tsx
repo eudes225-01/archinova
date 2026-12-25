@@ -1,17 +1,21 @@
 import type { Metadata } from "next";
-import { PlaceholderPage } from "@/components/PlaceholderPage";
+import { TabHero } from "@/components/TabHero";
 
-export const metadata: Metadata = { title: "Projets — ArchiNova" };
+export const metadata: Metadata = {
+  title: "Projets",
+  description: "Les réalisations et projets de construction accompagnés par ArchiNova.",
+};
 
 export default function ProjetsPage() {
   return (
-    <PlaceholderPage
-      eyebrow="Projets"
-      title="Nos réalisations"
-      intent="Les réalisations et expérimentations documentées d'ArchiNova, sous forme d'études de cas : contexte, difficultés, démarche et résultats vérifiables. Les projets terminés, prototypes et travaux en cours y seront clairement distingués."
+    <TabHero
       image="/media/projets-supervision-chantier.png"
-      imageAlt="Ingénieur ArchiNova supervisant un chantier de construction au coucher du soleil"
-      maintenance
+      imageAlt="Ingénieur supervisant un chantier de construction au coucher du soleil"
+      kicker="Projets"
+      title={<>Nos <em>réalisations</em>.</>}
+      lead="Découvrez les projets de construction accompagnés par ArchiNova, de la préparation des plans au suivi du chantier."
+      notice="Les études de cas détaillées seront publiées ici dès qu’elles seront disponibles."
+      primary={{ label: "Présenter un besoin", href: "/contact" }}
     />
   );
 }

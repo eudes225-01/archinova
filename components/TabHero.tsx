@@ -12,6 +12,7 @@ type TabHeroProps = {
   kicker: string;
   title: React.ReactNode;
   lead: string;
+  notice?: string;
   primary?: Cta;
   secondary?: Cta;
 };
@@ -27,6 +28,7 @@ export function TabHero({
   kicker,
   title,
   lead,
+  notice,
   primary,
   secondary,
 }: TabHeroProps) {
@@ -47,8 +49,14 @@ export function TabHero({
         <Mask as="p" delay={190} className={styles.heroLead}>
           {lead}
         </Mask>
+        {notice && (
+          <Mask as="p" delay={240} className={styles.heroNotice}>
+            <span aria-hidden="true" />
+            {notice}
+          </Mask>
+        )}
         {(primary || secondary) && (
-          <Mask delay={290} className={styles.heroActions}>
+          <Mask delay={notice ? 340 : 290} className={styles.heroActions}>
             {primary && (
               <Button href={primary.href} arrow className={styles.heroCta}>
                 {primary.label}
