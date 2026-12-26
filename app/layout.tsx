@@ -62,7 +62,7 @@ export const metadata: Metadata = {
     description: site.description,
     images: [
       {
-        url: "/brand/accueil-superviseur-chantier.png",
+        url: "/brand/og-archinova-whatsapp-v2.png",
         width: 1600,
         height: 900,
         alt: "Ingénieur ArchiNova supervisant un chantier de construction",
@@ -73,7 +73,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${site.name} — ${site.tagline}`,
     description: site.description,
-    images: ["/brand/accueil-superviseur-chantier.png"],
+    images: ["/brand/og-archinova-whatsapp-v2.png"],
   },
   robots: {
     index: true,
