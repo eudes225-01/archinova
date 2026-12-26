@@ -9,7 +9,7 @@ type ButtonProps = {
   children: React.ReactNode;
   variant?: Variant;
   size?: Size;
-  /** Affiche la flèche « ↗ » caractéristique du CTA principal. */
+  /** Affiche la flèche « ↗︎ » caractéristique du CTA principal. */
   arrow?: boolean;
   className?: string;
 };
@@ -36,7 +36,7 @@ export function Button({
       <span>{children}</span>
       {arrow && (
         <span className={styles.arrow} aria-hidden="true">
-          ↗
+          ↗︎
         </span>
       )}
     </>

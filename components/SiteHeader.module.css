@@ -5,7 +5,8 @@
   right: 0;
   width: 100%;
   z-index: var(--z-header);
-  background: color-mix(in srgb, #faf9f7 94%, transparent);
+  background: color-mix(in srgb, var(--surface-page) 94%, transparent);
+  -webkit-backdrop-filter: saturate(1.2) blur(14px);
   backdrop-filter: saturate(1.2) blur(14px);
   border-bottom: var(--border-hair) solid transparent;
   transition: border-color var(--dur-base) var(--ease-standard),
@@ -15,7 +16,7 @@
 
 .scrolled {
   border-bottom-color: var(--line);
-  background: color-mix(in srgb, #faf9f7 97%, transparent);
+  background: color-mix(in srgb, var(--surface-page) 97%, transparent);
 }
 
 /* Mode overlay : transparent par-dessus le hero sombre, texte clair. */
@@ -43,6 +44,7 @@
   justify-content: space-between;
   gap: var(--space-24);
   height: var(--header-h);
+  padding-top: env(safe-area-inset-top, 0px);
 }
 
 .brand {

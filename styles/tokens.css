@@ -11,6 +11,7 @@
    ========================================================================== */
 
 :root {
+  color-scheme: light dark;
   /* ---------------------------------------------------------------------------
      1. PRIMITIVES  (brutes — [PROVISOIRE])
      Métaphore : une planche technique. Papier chaud, encre graphite,
@@ -137,11 +138,11 @@
   /* ---------------------------------------------------------------------------
      5. LAYOUT — grille & largeurs
      --------------------------------------------------------------------------- */
-  --header-h: 4.5rem;      /* hauteur de la barre de nav (overlay hero) */
+  --header-h: calc(4.5rem + env(safe-area-inset-top, 0px));      /* hauteur de la barre de nav (overlay hero) */
   --content-max: 1280px;   /* largeur de contenu confortable */
   --content-wide: 1560px;  /* sections larges / cinématiques */
   --content-text: 68ch;    /* mesure de lecture */
-  --gutter: clamp(1.25rem, 0.5rem + 4vw, 4rem); /* marge latérale (≥20px mobile, ≤64px) */
+  --gutter: max(clamp(1.25rem, 0.5rem + 4vw, 4rem), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)); /* marge latérale (≥20px mobile, ≤64px) */
   --grid-cols: 12;
   --grid-gap: clamp(1rem, 0.6rem + 1.5vw, 1.75rem);
 

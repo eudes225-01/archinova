@@ -123,7 +123,7 @@ export function ManifestoReveal() {
               meilleure conduite des projets de construction.
             </p>
             <Link href="/a-propos" className={styles.link}>
-              Notre histoire ↗
+              Notre histoire ↗︎
             </Link>
           </div>
         </div>

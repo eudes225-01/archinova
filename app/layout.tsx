@@ -60,11 +60,20 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: `${site.name} — ${site.tagline}`,
     description: site.description,
+    images: [
+      {
+        url: "/brand/accueil-superviseur-chantier.png",
+        width: 1600,
+        height: 900,
+        alt: "Ingénieur ArchiNova supervisant un chantier de construction",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${site.name} — ${site.tagline}`,
     description: site.description,
+    images: ["/brand/accueil-superviseur-chantier.png"],
   },
   robots: {
     index: true,
@@ -74,9 +83,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
+  viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f6f3ec" },
-    { media: "(prefers-color-scheme: dark)", color: "#11151e" },
+    { media: "(prefers-color-scheme: light)", color: "#f5f4f1" },
+    { media: "(prefers-color-scheme: dark)", color: "#182534" },
   ],
 };
 

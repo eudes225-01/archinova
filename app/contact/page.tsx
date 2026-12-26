@@ -31,7 +31,7 @@ export default function ContactPage() {
               <span className={styles.phone}>
                 {contact.phoneDisplay}
                 <span className={styles.arrow} aria-hidden="true">
-                  ↗
+                  ↗︎
                 </span>
               </span>
             </a>

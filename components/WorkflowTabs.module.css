@@ -58,3 +58,10 @@
 @media(max-width:1050px){.panel{grid-template-columns:1fr;gap:18px}.panelCopy{padding:0}}
 @media(max-width:560px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tabs button{min-height:52px;padding:8px 10px}.panel{padding-top:23px}.sceneDrawing{height:200px}.sceneCallout{right:10px;bottom:10px;padding:9px 14px}.sceneBottom{grid-template-columns:1fr 1fr}.sceneBottom>div:last-child{grid-column:1/-1;border-left:0;border-top:1px solid #e4e7e6}.counter i{width:12px}}
 @media(prefers-reduced-motion:reduce){.tabs button,.progress span{transition:none}}
+
+@media(prefers-color-scheme:dark){
+.tabs button,.tags li{background:var(--surface-raised);border-color:var(--line);color:var(--ink-body)}
+.tabs button:hover,.tabs button.active{color:var(--ink-strong);border-color:var(--line-strong)}
+.panelCopy h3{color:var(--ink-strong)}
+.panelCopy>p:not(.panelEyebrow){color:var(--ink-body)}
+}

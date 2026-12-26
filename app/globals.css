@@ -235,3 +235,10 @@ h4 {
   background-size: 2.5rem 2.5rem;
   mask-image: radial-gradient(ellipse at center, #000 0%, transparent 78%);
 }
+
+/* Mobile / iPhone */
+main { overflow-x: clip; }
+@media (pointer: coarse) {
+  /* sous 16px, iOS zoome sur le champ au toucher */
+  input, select, textarea { font-size: max(16px, 1em) !important; }
+}
